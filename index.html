@@ -195,7 +195,7 @@ input,textarea,select{border-radius:10px;border:.5px solid #C6C6C8;background:#F
 .chip.on{background:#1C1C1E;color:#fff;border-color:#1C1C1E}
 .fbar select{border-radius:10px}
 .bm-in{color:#34C759;border-color:#34C759}
-.bm-in.on{background:#315E68;color:#fff}
+.bm-in.on{background:#202020;color:#fff}
 .bm-out{color:#FF3B30;border-color:#FF3B30}
 .bm-out.on{background:#FF3B30;color:#fff}
 .day{background:#F2F2F7;color:#1C1C1E;border-radius:10px}
@@ -221,20 +221,18 @@ dialog .title{font-size:17px}
 /* JERARQUIA */
 .toolbar{margin:12px auto 0;padding:0 14px;gap:10px}
 .status-row{display:flex;gap:12px;justify-content:center;font-size:13px;font-weight:700;flex-wrap:wrap}
-.big-add{background:#315E68;color:#fff;font-size:18px;min-height:54px;border-radius:14px;box-shadow:0 2px 6px rgba(52,199,89,.35)}
+.big-add{background:#202020;color:#fff;font-size:18px;min-height:54px;border-radius:14px;box-shadow:0 2px 6px rgba(52,199,89,.35)}
 .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;border-radius:14px;padding:10px 4px;min-height:70px;color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.12)}
 .tb .ico{font-size:22px;line-height:1}
-.t-count{background:#315E68}
-.t-print{background:#315E68}
+.t-count{background:#202020}
+.t-print{background:#202020}
 .t-alert{background:#FF3B30}
-.t-more{background:#315E68}
+.t-more{background:#202020}
 .card .btn.alt{font-weight:700}
-.card .row .btn.alt:first-child{background:#E8F8EC;color:#1E7A3A}
-.card .row .btn.alt:last-child{background:#F2F2F7;color:#1C1C1E}
 .title{font-size:18px}
 .chip.on{background:#1C1C1E}
-.day.sel{background:#315E68;color:#fff}
+.day.sel{background:#202020;color:#fff}
 .day.sel .dot{background:#fff;color:#1C1C1E}
 dialog .btn{min-height:48px}
 /* CODIGO TEXTO */
@@ -248,8 +246,14 @@ input[type=password],#lockMail,#chgOld{text-transform:none !important}
 .sem-ok{background:#E8F8EC;color:#1E7A3A}
 .sem-warn{background:#FFF3CD;color:#7A5A00}
 .sem-bad{background:#FFE5E5;color:#B00020}
+/* DESCRIPCIONES */
+.tdesc{font-size:11px;color:var(--mute);font-weight:400;line-height:1.2;text-align:center}
+main[data-cap]::before{content:attr(data-cap);display:block;font-size:14px;color:var(--mute);margin:0 0 12px}
+main[data-cap=""]::before{content:none}
 /* DISEÑO GENERAL */
-:root{--bg:#F5F5F7;--card:#FFFFFF;--line:#D2D2D7;--ink:#1D1D1F;--mute:#6E6E73;--pet:#315E68;--ok:#2E7D4F;--warn:#B7791F;--bad:#C62828}
+.sz-c{display:flex;flex-direction:column;font-size:13px;gap:4px}
+.sz-c input{width:72px}
+:root{--bg:#F5F5F7;--card:#FFFFFF;--line:#D2D2D7;--ink:#1D1D1F;--mute:#6E6E73;--pet:#202020;--ok:#2E7D4F;--warn:#B7791F;--bad:#C62828}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-size:16px;font-weight:400}
 header{background:var(--bg);border-bottom:.5px solid var(--line);box-shadow:none;padding:10px 14px;gap:8px}
 .brand{font-size:20px;font-weight:600;color:var(--ink)}
@@ -266,6 +270,7 @@ main{max-width:820px;margin:0 auto;padding:14px}
 .btn.sm{width:40px;height:40px;min-height:40px;border-radius:50%;font-size:18px;padding:0}
 .btn.sm2{min-height:36px;padding:6px 12px;font-size:14px}
 .big-add{width:100%;max-width:none;min-height:50px;font-size:17px;font-weight:500;border-radius:12px}
+.card .row .btn.alt{background:#fff;color:#1D1D1F;border:.5px solid #D2D2D7;box-shadow:none}
 .toolbar{max-width:820px;margin:12px auto 0;padding:0 14px;gap:10px}
 .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
 .tb{background:#fff;color:var(--ink);border:.5px solid var(--line);box-shadow:none;min-height:64px;border-radius:12px;font-weight:500;font-size:13px}
@@ -307,6 +312,132 @@ table.xl td.lowc{background:#FBF1DE}
   .tb{font-size:12px;min-height:60px}
   .tabs button{font-size:13px;padding:6px 9px}
 }
+/* ESTILO APPLE ENTERPRISE (iPhone, Android, iPad y Mac) */
+:root{--bg:#F5F5F3;--card:#FFFFFF;--line:#E6E6E3;--ink:#171717;--mute:#707070;--pet:#202020;--ok:#2E7D4F;--warn:#B7791F;--bad:#C62828;--sage:#7C8F7A;--r:14px}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased;letter-spacing:-.1px}
+header{background:rgba(245,245,243,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line);position:sticky;top:0;z-index:30;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.tabs{background:#EBEBE9;border-radius:10px;padding:3px;gap:2px}
+.tabs button{border-radius:8px;font-size:14px;font-weight:500;padding:8px 12px;min-height:36px;color:var(--ink);transition:background .15s}
+.tabs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.banner{background:#fff;border-bottom:.5px solid var(--line)}
+main{padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.card{background:var(--card);border:.5px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.03);padding:16px;margin-bottom:12px}
+.title{font-size:17px;font-weight:600;letter-spacing:-.3px}
+.muted{color:var(--mute)}
+.btn{background:var(--pet);color:#fff;border:0;border-radius:12px;font-size:16px;font-weight:600;min-height:46px;padding:10px 18px;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98);opacity:.85}
+.btn:disabled{opacity:.4}
+.btn.alt{background:#fff;color:var(--ink);border:.5px solid #D9D9D6;font-weight:500}
+.btn.bad{background:#fff;color:var(--bad);border:.5px solid #D9D9D6}
+.tb{background:#fff;color:var(--ink);border:.5px solid var(--line);border-radius:var(--r);min-height:74px;font-size:13px;font-weight:500;padding:10px 6px}
+.tb .ic{color:var(--pet)}
+.tdesc{font-size:11px;color:var(--mute);font-weight:400}
+input,select,textarea{font-size:16px;border:.5px solid #D9D9D6;border-radius:12px;background:#fff;color:var(--ink);min-height:44px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:1px}
+.chip{border-radius:999px;font-weight:500;font-size:14px;padding:8px 14px;background:#fff;border:.5px solid #D9D9D6}
+.chip.on{background:var(--pet);color:#fff;border-color:var(--pet)}
+.pill{background:#EBEBE9;color:var(--mute);border-radius:999px;font-size:12px;padding:3px 9px}
+.qty{border-radius:10px;font-size:17px;font-weight:600;min-height:44px;font-variant-numeric:tabular-nums}
+.scroll{border:.5px solid var(--line);border-radius:var(--r);background:#fff;max-height:62vh}
+table.xl{font-size:14px;font-variant-numeric:tabular-nums}
+table.xl th,table.xl td{border-color:#EEEEEC;padding:10px}
+table.xl .hd th{background:#FAFAF9;font-weight:600;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:.5px solid var(--line)}
+dialog{border-radius:18px;border:0;box-shadow:0 20px 60px rgba(0,0,0,.18);animation:dpop .18s ease-out}
+@keyframes dpop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:900px){main{max-width:1120px;margin:0 auto;padding:24px}#plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}#plist>.muted{grid-column:1/-1}header{padding:12px 24px}}
+@media (max-width:480px){.tabs button{font-size:13px;padding:7px 9px}main{padding:12px}}
+.seg.on-in{background:#2E7D4F;color:#fff;border-color:#2E7D4F}
+.seg.on-out{background:#C62828;color:#fff;border-color:#C62828}
+.seg small{font-weight:400;opacity:.85}
+.reg-item{display:block;width:100%;text-align:left;background:#fff;color:#171717;border:.5px solid #D9D9D6;border-radius:12px;padding:12px;margin-bottom:8px;font-size:16px}
+.reg-item small{color:#707070;display:block}
+.reg-size{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:.5px solid #E6E6E3;flex-wrap:wrap}
+.reg-size .nm{min-width:64px;font-weight:600}
+.reg-size input{width:84px}
+.reg-size .q{padding:8px 12px;min-height:40px;font-size:14px}
+.reg-type{display:block;width:100%;text-align:left;background:#fff;color:#171717;border:.5px solid #D9D9D6;border-radius:12px;padding:14px;margin-bottom:8px;min-height:56px;font-size:16px}
+.reg-type small{display:block;color:#6B6B6B;font-weight:400;margin-top:2px;font-size:13px}
+.dchip.on{background:#202020;color:#fff;border-color:#202020}
+.late{color:#C62828;font-weight:600}
+.reg-size .q,.btn.q{min-height:44px}
+.tdesc{font-size:12px}
+#online,#space{display:none}
+.muted{color:#6B6B6B}
+label.muted{display:block;margin:10px 0 4px;font-size:13px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:.5px solid #E6E6E3;border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{color:#6B6B6B;font-size:13px}
+.dash-row{padding:12px 0;border-top:.5px solid #E6E6E3}
+.bar{height:8px;background:#EBEBE9;border-radius:4px;margin:8px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:#202020}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.cs{display:inline-block;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.cs.bad{background:#FDECEC;color:#B71C1C}
+.cs.warn{background:#FFF4E0;color:#8A5A00}
+@media (min-width:900px){.dash-grid{grid-template-columns:repeat(4,1fr)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(32,32,32,.35)}100%{box-shadow:0 0 0 18px rgba(32,32,32,0)}}
+@keyframes glowmv{0%{box-shadow:0 0 0 0 var(--mvg,rgba(32,32,32,.35))}70%{box-shadow:0 0 0 14px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+@keyframes popin{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+#main>*{animation:fadeup .28s ease both}
+.cta-main{animation:ring 1.6s ease-out .8s 3}
+.btn:active,.tb:active,.reg-type:active,.reg-item:active{transform:scale(.97)}
+.reg-type,.reg-item{animation:fadeup .3s ease both}
+.reg-type:nth-child(2){animation-delay:.03s}.reg-type:nth-child(3){animation-delay:.06s}.reg-type:nth-child(4){animation-delay:.09s}.reg-type:nth-child(5){animation-delay:.12s}.reg-type:nth-child(6){animation-delay:.15s}.reg-type:nth-child(7){animation-delay:.18s}
+#regBody{animation:fadeup .3s ease both}
+.dchip.on{animation:popin .25s ease}
+.steps{display:flex;gap:6px;font-size:13px;color:#6B6B6B}
+.steps span{flex:1;text-align:center;padding:6px 4px;border-radius:999px;background:#EBEBE9;transition:all .25s}
+.steps span.on{background:#202020;color:#fff;font-weight:600}
+.steps span.done{background:#DDE7DF;color:#1E5A33}
+.reg-type{position:relative}
+.reg-type .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;border-radius:999px;padding:2px 8px;margin-bottom:4px;background:#EBEBE9;color:#555}
+.reg-type.tin{border-left:6px solid #2E7D4F}.reg-type.tin .tag{background:#E3F2E8;color:#1E5A33}
+.reg-type.tout{border-left:6px solid #C62828}.reg-type.tout .tag{background:#FDECEC;color:#B71C1C}
+.reg-type b{display:block}
+#dlgReg{--mv:#202020;--mvg:rgba(32,32,32,.35)}
+#dlgReg.mv-in{--mv:#2E7D4F;--mvg:rgba(46,125,79,.45)}
+#dlgReg.mv-out{--mv:#C62828;--mvg:rgba(198,40,40,.45)}
+#regOk{background:var(--mv);transition:background .25s}
+#regOk.ready{animation:glowmv 1.6s ease-out infinite}
+.mvtitle.tin{color:#1E5A33}.mvtitle.tout{color:#B71C1C}
+#dlgReg .reg-size input:focus{outline:2px solid var(--mv)}
+#dlgReg #regTotal{color:var(--mv);font-weight:600}
+.tools{grid-template-columns:repeat(3,1fr)!important}
+#bnav{display:none}
+@media (max-width:768px){
+  .tabs{display:none}
+  main{padding-bottom:96px}
+  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid #D9D9D6;padding-bottom:env(safe-area-inset-bottom)}
+  #bnav .bn{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#6B6B6B;font-size:12px;padding:8px 2px;min-height:56px;font-family:inherit}
+  #bnav .bn.on{color:#171717;font-weight:600}
+  #bnav .bn.on::before{content:"";position:absolute;top:0;left:26%;right:26%;height:3px;border-radius:0 0 3px 3px;background:#202020;animation:popin .25s ease}
+  #bnav .bn.late::after{content:"";position:absolute;top:6px;right:24%;width:9px;height:9px;border-radius:50%;background:#C62828}
+}
+#dlgReg .reg-size{gap:6px}
+#dlgReg .reg-size .nm{min-width:34px}
+#dlgReg .reg-size .muted{font-size:13px}
+#dlgReg .reg-size input{width:66px;padding:8px}
+#dlgReg .reg-size .q{padding:6px 8px;min-width:44px}
+#dlgReg .stack>.row:last-child{position:sticky;bottom:-1px;background:#fff;padding:10px 0 2px;border-top:.5px solid #E6E6E3;z-index:2}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:.5px solid #E6E6E3;animation:fadeup .25s ease both}
+.task.imp{border-left:4px solid #C62828;padding-left:10px}
+.task .tt{font-size:16px;word-break:break-word}
+.task.done .tt{text-decoration:line-through;color:#6B6B6B}
+.tick{flex:none;width:32px;height:32px;min-height:32px;border-radius:50%;border:2px solid #9A9A97;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;transition:all .2s}
+.tick:active{transform:scale(.9)}
+.task.done .tick{background:#2E7D4F;border-color:#2E7D4F}
+.tact{display:flex;gap:16px;margin-top:6px}
+.lnk{background:none;border:0;color:#171717;font-size:14px;font-weight:600;padding:8px 0;min-height:36px;text-decoration:underline;font-family:inherit}
+.lnk.bad{color:#C62828}
+.mvrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:.5px solid #E6E6E3}
+.mvrow .t{flex:none;width:52px;font-size:13px;color:#6B6B6B;font-variant-numeric:tabular-nums}
+.mvrow .d{flex:none;font-size:18px;font-variant-numeric:tabular-nums}
+.mvrow .d.in{color:#2E7D4F}.mvrow .d.out{color:#C62828}
 </style>
 </head>
 <body>
@@ -314,29 +445,30 @@ table.xl td.lowc{background:#FBF1DE}
 <header>
   <div class="brand">Inventario</div>
   <div class="tabs" id="tabs">
-    <button data-v="prod" class="on" onclick="setView('prod')">Productos</button>
+    <button data-v="dash" class="on" onclick="setView('dash')">Inicio</button>
+    <button data-v="prod" onclick="setView('prod')">Productos</button>
     <button data-v="cal" onclick="setView('cal')">Calendario</button>
     <button data-v="tabla" onclick="setView('tabla')">Tabla</button>
-    <button data-v="hist" onclick="setView('hist')">Historial</button>
-    <button data-v="ord" onclick="setView('ord')">Órdenes</button>
-    <button data-v="fact" onclick="setView('fact')">Facturas</button>
-    <button data-v="trash" onclick="setView('trash')">Papelera</button>
+    <button data-v="hist" onclick="setView('hist')">Movimientos</button>
+    <button data-v="proc" id="tabProc" onclick="setView('proc')">En proceso</button>
+    <button data-v="trash" onclick="setView('trash')">Productos borrados</button>
   </div>
 </header>
 <div class="toolbar">
-  <div class="row" style="gap:8px;width:100%"><button class="btn big-add" style="flex:1" onclick="openProduct()">+ Agregar producto</button><button class="btn big-add" style="flex:1;background:#315E68" onclick="openInvPhoto()"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span> Cargar factura</button></div>
+  <button class="btn big-add cta-main" style="width:100%;margin-bottom:8px;min-height:64px;font-size:20px" onclick="openReg()">Registrar movimiento<br><small style="font-size:13px;font-weight:400;opacity:.85">Salidas y entradas de stock</small></button>
+  <div class="row" style="gap:8px;width:100%"><button class="btn big-add" style="flex:1" onclick="openProduct()">+ Agregar producto</button></div>
   <div class="status-row">
     <span id="online"></span>
     <span id="space" class="muted" style="font-weight:700"></span>
     <span id="netState"></span>
   </div>
   <div class="tools">
-        <button class="tb t-count" onclick="openCountDialog()"><span class="ico"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h6"/></svg></span></span><span>Conteo físico</span></button>
-    <button class="tb t-print" onclick="openLabelsDialog()"><span class="ico"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span></span><span>Etiquetas</span></button>
+    <button class="tb t-print" onclick="openLabelsDialog()"><span class="ico"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span></span><span>Etiquetas</span><span class="tdesc">Etiquetas para cajas</span></button>
     <button class="tb t-alert" id="bell" onclick="openAlerts()"><span class="ico"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span></span><span>Alertas 0</span></button>
-    <button class="tb t-more" onclick="openMore()"><span class="ico"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span></span><span>Más</span></button>
+    <button class="tb t-more" onclick="openMore()"><span class="ico"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span></span><span>Más</span><span class="tdesc">Cuenta, copias y ajustes</span></button>
   </div>
 </div>
+<nav id="bnav"><button data-v="dash" class="bn on" onclick="setView('dash')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></button><button data-v="prod" class="bn" onclick="setView('prod')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg><span>Productos</span></button><button data-v="tabla" class="bn" onclick="setView('tabla')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Tabla</span></button><button data-v="hist" class="bn" onclick="setView('hist')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13M7 12h13M7 17h13M3 7h.01M3 12h.01M3 17h.01"/></svg><span>Movimientos</span></button><button data-v="proc" class="bn" onclick="setView('proc')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span id="bnProc">En proceso</span></button></nav>
 <main id="main"></main>
 <div id="printArea"></div>
 
@@ -382,7 +514,8 @@ table.xl td.lowc{background:#FBF1DE}
   <div class="stack">
     <div class="title">Alertas de stock bajo</div>
     <div id="alertBody"></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn" onclick="dlgAlert.close()">Entendido</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn alt" onclick="dlgAlert.close();openAvisos()">Stock crítico</button>
+    <button class="btn" onclick="dlgAlert.close()">Entendido</button></div>
   </div>
 </dialog>
 
@@ -421,11 +554,89 @@ table.xl td.lowc{background:#FBF1DE}
     <div class="row between wrap">
       <button class="btn bad" id="sDel" onclick="deleteSize()">Eliminar</button>
       <div class="row">
-        <button class="btn alt" id="sCount" onclick="openCountFromSize()">Conteo físico</button>
+        <button id="sCount" style="display:none"></button>
         <button class="btn alt" onclick="dlgSize.close()">Cancelar</button>
         <button class="btn" onclick="saveSize()">Guardar</button>
       </div>
     </div>
+  </div>
+</dialog>
+
+<dialog id="dlgReg">
+  <div class="stack">
+    <div class="title">Registrar movimiento</div>
+    <div id="regSteps" class="steps"><span class="on">1 Producto</span><span>2 Qué pasó</span><span>3 Cantidades</span></div>
+    <div id="regBuscar">
+      <label class="muted" for="regQ">Busca el producto</label>
+      <input id="regQ" type="search" placeholder="Ej: polera pique azul" oninput="regSearch()">
+      <div id="regList" style="max-height:52vh;overflow:auto;margin-top:8px"></div>
+    </div>
+    <div id="regForm" style="display:none">
+      <div id="regHead" class="title"></div>
+      <button class="btn alt" style="margin:8px 0" onclick="regBack()">Cambiar de producto</button>
+      <div id="regTypes"></div>
+      <div id="regBody" style="display:none">
+        <div id="regTypeTitle" class="title" style="margin:8px 0"></div>
+        <div id="regExtra"></div>
+        <div id="regSizes"></div>
+        <div id="regMotivoAsk" style="display:none;background:#F5F5F3;border-radius:10px;padding:10px;margin-top:8px"><div id="regMotivoTxt" style="font-weight:500;margin-bottom:8px"></div><div class="row" style="gap:8px"><button class="btn" style="flex:1" onclick="motivoSi('regReason','regMotivoAsk')">Sí, el mismo</button><button class="btn alt" style="flex:1" onclick="motivoNo('regReason','regMotivoAsk')">No, otro motivo</button></div></div>
+        <label id="regReasonL" class="muted" for="regReason">Motivo (obligatorio)</label>
+        <textarea id="regReason" rows="2" placeholder="Ej: factura 1234, taller, devolución"></textarea>
+        <label class="muted" for="regPhoto">Foto de respaldo (obligatoria solo si el cambio pasa de 50 unidades)</label>
+        <input id="regPhoto" type="file" accept="image/*">
+        <label class="muted" for="regUser">Quién hace el cambio</label>
+        <input id="regUser" placeholder="Tu nombre">
+        <div id="regTotal" class="muted" style="margin:6px 0"></div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn alt" onclick="dlgReg.close()">Cerrar</button><button id="regOk" class="btn" style="display:none" onclick="regConfirm()">Guardar movimiento</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgTarea">
+  <div class="stack">
+    <div class="title">Editar tarea</div>
+    <label class="muted" for="tdText">Texto</label>
+    <textarea id="tdText" rows="3"></textarea>
+    <label style="display:flex;gap:10px;align-items:center"><input id="tdImp" type="checkbox" style="width:22px;height:22px;min-height:0"> Marcar como importante</label>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn alt" onclick="dlgTarea.close()">Cancelar</button><button class="btn" onclick="tareaSave()">Guardar</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgDesp">
+  <div class="stack">
+    <div class="title">Despachar desde proceso</div>
+    <div id="despTxt" class="muted"></div>
+    <label class="muted" for="dFact">Número de factura</label><input id="dFact" placeholder="Ej: 1234">
+    <label class="muted" for="dCli">Cliente</label><input id="dCli" list="cliList" placeholder="Nombre del cliente">
+    <label class="muted" for="dUser">Quién lo despacha</label><input id="dUser">
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn alt" onclick="dlgDesp.close()">Cancelar</button><button class="btn" onclick="procDespOk()">Despachar</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgRev">
+  <div class="stack">
+    <div class="title">Revisar lo que está afuera</div>
+    <div id="revTxt" class="muted"></div>
+    <button class="btn" onclick="procRevOk('sigue')">Sigue afuera<br><small>Te vuelvo a avisar en 7 días</small></button>
+    <button class="btn alt" onclick="procRevOk('volvio')">Ya volvió<br><small>Lo registro como entrada a bodega</small></button>
+    <button class="btn alt" onclick="procRevOk('desp')">Salió definitivo<br><small>Pide factura y cliente</small></button>
+    <div class="row" style="justify-content:flex-end"><button class="btn alt" onclick="dlgRev.close()">Cerrar</button></div>
+  </div>
+</dialog>
+<datalist id="cliList"></datalist>
+
+<dialog id="dlgQC">
+  <div class="stack">
+    <div class="title">Crear producto nuevo</div>
+    <div class="muted">Este producto no existe. Anota su stock inicial para que no quede en negativo.</div>
+    <input id="qcName" placeholder="Nombre del producto">
+    <input id="qcColor" placeholder="Color">
+    <select id="qcGen"><option value="">Sin género</option><option value="HOMBRE">HOMBRE</option><option value="MUJER">MUJER</option></select>
+    <input id="qcSize" placeholder="Talla (ej: S, 2XL, UNICA)">
+    <label class="muted">Stock inicial: lo que ya tienes en bodega</label>
+    <input id="qcQty" type="number" min="0" inputmode="numeric" placeholder="0">
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn alt" onclick="dlgQC.close()">Cancelar</button><button class="btn" onclick="saveQC()">Crear producto</button></div>
   </div>
 </dialog>
 
@@ -436,6 +647,7 @@ table.xl td.lowc{background:#FBF1DE}
       <label class="muted">Cantidad del movimiento (+ entrada, − salida)</label>
       <input id="mDelta" type="number">
     </div>
+    <div id="mQtyBox" style="display:none"><label class="muted">¿Cuántas unidades? Escribe el número y toca Entrada o Salida</label><input id="mQty" type="number" min="1" inputmode="numeric" placeholder="Ej: 20"><div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" onclick="moveQty(1)">Entrada</button><button class="btn alt" style="flex:1" onclick="moveQty(-1)">Salida</button></div></div>
     <div id="mCountBox" style="display:none">
       <label class="muted">Cantidad contada</label>
       <input id="mCount" type="number" min="0">
@@ -504,7 +716,10 @@ table.xl td.lowc{background:#FBF1DE}
   <div class="stack">
     <div class="title">Más opciones</div>
     <button class="btn alt" id="userBtn" onclick="dlgMore.close();openUser()">Mi nombre</button>
+    <button class="btn alt" onclick="dlgMore.close();setView('cal')">Calendario<br><small class="muted">Movimientos de cada día</small></button>
+    <button class="btn alt" onclick="dlgMore.close();setView('trash')">Productos borrados<br><small class="muted">Se pueden recuperar por 30 días</small></button>
     <button class="btn alt" onclick="dlgMore.close();openSizeOrder()">Orden de tallas</button>
+    <button class="btn alt" onclick="dlgMore.close();reviewUnnamed()">Revisar productos sin nombre<br><small class="muted">Los lista para que tú decidas si los borras</small></button>
     <button class="btn alt" onclick="dlgMore.close();openPurge()">Liberar espacio</button>
     <button class="btn alt" onclick="dlgMore.close();invExportCsv()">Exportar inventario (CSV)</button>
     <button class="btn alt" onclick="dlgMore.close();invImportCsv()">Importar inventario editado (CSV)</button>
@@ -609,6 +824,16 @@ table.xl td.lowc{background:#FBF1DE}
   </div>
 </dialog>
 
+<dialog id="dlgAvisos">
+  <div class="stack">
+    <div class="title">Stock crítico</div>
+    <div class="help">Define el número mínimo. La app avisa cuando una talla llegue a ese número o menos. Puedes definirlo para todo el producto, o para una talla específica, que tiene prioridad.</div>
+    <input id="avisosBuscar" type="search" placeholder="Buscar producto" oninput="openAvisosList()">
+    <div id="avisosList" style="max-height:50vh;overflow:auto"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" onclick="dlgAvisos.close()">Listo</button></div>
+  </div>
+</dialog>
+
 <dialog id="dlgQuick">
   <div class="stack" id="quickBody"></div>
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn alt" onclick="dlgQuick.close()">Cerrar</button></div>
@@ -656,7 +881,7 @@ function load(){
 }
 let db = load();
 let user = localStorage.getItem('inv-user') || '';
-let view = 'prod';
+let view = 'dash';
 let editP = null, editS = null, mctx = null, qctx = null, pPhoto = null, batchPid = null, curImg = null;
 let calMonth = new Date(), selDay = dayKey(new Date());
 let sortKey = 'product', sortDir = 1, filt = '', prodQ = '';
@@ -721,7 +946,7 @@ function snapshot(){
   db.moves.forEach(m => moves.push({id:m.id, pid:m.pid || null, sid:m.sid || null, product:m.product, size:m.size, delta:m.delta, new_qty:m.newQty, reason:m.reason, photo:m.photo || null, user_name:m.user || null, edited:!!m.edited, photo_purged:!!m.photoPurged, created_at:m.date}));
   const invoices = (db.invoices || []).map(i => ({id:i.id, number:i.number, created_at:i.date, user_name:i.user, status:i.status, photo:i.photo || null, data:{lines:i.lines || [], pending:i.pending || [], orderRef:i.orderRef || '', links:i.links || [], photoPurged:!!i.photoPurged}}));
   const orders = (db.orders || []).map(o => ({id:o.id, number:o.number, client:o.client, created_at:o.date, status:o.status, source:o.source, data:{lines:o.lines || [], warnings:o.warnings || []}}));
-  return {products, sizes, moves, invoices, orders, settings:[{key:'size_order', value: db.sizeOrder || null}, {key:'clientes', value: db.clients || []}]};
+  return {products, sizes, moves, invoices, orders, settings:[{key:'size_order', value: db.sizeOrder || null}, {key:'clientes', value: db.clients || []}, {key:'avisos', value: db.avisos || {}}, {key:'transito', value: db.transito || []}].concat((db.tareas || []).map(t => ({key: 'tarea:' + t.id, value: t})))};
 }
 function snapMaps(){
   const snap = snapshot(), out = {};
@@ -729,6 +954,7 @@ function snapMaps(){
   return out;
 }
 function save(){
+  mergeSizeAliases();
   try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {}
   syncChain = syncChain.then(syncNow).catch(e => { console.error('Supabase:', errMsg(e)); setNet('Sin conexión: se reintentará', false); });
   return true;
@@ -780,6 +1006,11 @@ async function loadAll(){
   db.orders = ov.map(r => Object.assign({id:r.id, number:r.number, client:r.client, date:r.created_at, status:r.status, source:r.source}, (r.data || {})));
   const cl = st.find(x => x.key === 'clientes');
   db.clients = cl && Array.isArray(cl.value) ? cl.value : (db.clients || []);
+  const av = st.find(x => x.key === 'avisos');
+  db.avisos = av && av.value && typeof av.value === 'object' ? av.value : {};
+  const trr = st.find(x => x.key === 'transito');
+  db.transito = trr && Array.isArray(trr.value) ? trr.value : (db.transito || []);
+  db.tareas = st.filter(x => String(x.key).indexOf('tarea:') === 0).map(x => x.value).filter(Boolean);
   synced = snapMaps(); persistSynced();
   return 'remote';
 }
@@ -867,13 +1098,17 @@ async function shrink(file){
 
 /* ---------- Vistas ---------- */
 function render(){
+  db.avisos = db.avisos || {};
   $('userBtn').textContent = user ? 'Nombre: ' + user : 'Mi nombre';
-  purgeTrash(); updBell();
-  const m = $('main');
+  purgeTrash(); updBell(); updProcTab(); db.tareas = db.tareas || [];
+  if (view === 'dash' && tFoc) setTimeout(() => { const e = $('tNew'); if (e){ e.focus(); try { e.setSelectionRange(e.value.length, e.value.length); } catch(_){} } }, 0);
+  const m = $('main'); m.dataset.cap = CAP_TEXT[view] || '';
   if (fF.prod && !findP(fF.prod)) fF.prod = '';
   if (view === 'prod'){ m.innerHTML = filterBar() + prodView(); prodBody(); }
   else if (view === 'cal') m.innerHTML = calView();
   else if (view === 'hist'){ m.innerHTML = histView(); histBody(); }
+  else if (view === 'dash') m.innerHTML = dashView();
+  else if (view === 'proc') m.innerHTML = procView();
   else if (view === 'ord') m.innerHTML = ordView();
   else if (view === 'fact') m.innerHTML = factView();
   else if (view === 'trash') m.innerHTML = trashView();
@@ -881,7 +1116,7 @@ function render(){
 }
 function setView(v){
   view = v;
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('#tabs button, #bnav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'cal'){ calMonth = new Date(); selDay = dayKey(new Date()); }
   render();
 }
@@ -909,7 +1144,7 @@ function groupProducts(list){
 function prodBody(){
   const el = $('plist'); if (!el) return;
   if (!db.products.length){ el.innerHTML = '<div class="card empty">Sin productos todavía.<br>Toca "+ Agregar producto" para empezar.</div>'; return; }
-  const list = db.products.filter(p => prodPasses(p) && norm(p.name + ' ' + p.code + ' ' + p.sizes.map(s => s.bc).join(' ')).includes(norm(prodQ)));
+  const list = db.products.filter(p => (p.name || '').trim() !== '' && prodPasses(p) && norm(p.name + ' ' + p.code + ' ' + p.sizes.map(s => s.bc).join(' ')).includes(norm(prodQ)));
   lastGroups = groupProducts(list);
   const info = '<div class="muted" style="margin-bottom:10px">Mostrando ' + lastGroups.length + ' productos (' + list.length + ' colores) · Datos guardados: ' + Math.round(JSON.stringify(db).length / 1024) + ' KB' + ((fF.prod || fF.size || fF.st !== 'all' || fF.bod) ? ' <button class="btn alt" style="padding:4px 10px;font-size:13px" onclick="clearFilt()">Quitar filtros</button>' : '') + '</div>';
   el.innerHTML = info + (lastGroups.length ? lastGroups.map((g, i) => groupCard(g, i)).join('') : '<div class="card empty">Sin resultados con estos filtros.</div>');
@@ -922,7 +1157,7 @@ function groupCard(g, gi){
   let h = "<div class='card'>";
   h += "<div class='row between wrap'><div class='row'>" + (p.photo ? "<img class='pthumb' src='" + p.photo + "' alt='' style='cursor:pointer' onclick=\"openProdPhoto('" + p.id + "')\">" : '') +
        "<div><div class='title'>" + esc(g.name) + "</div><span class='pill'>" + esc(g.bodega) + "</span> " + (p.genero ? "<span class='pill'>" + esc(p.genero) + "</span> " : '') + "<span class='pill'>" + esc(p.code) + "</span></div></div>" +
-       "<div class='row'><button class='btn alt' style='padding:6px 10px' onclick=\"openBatch('" + p.id + "')\">Varias tallas</button><button class='btn alt' style='padding:6px 12px' onclick=\"openProduct('" + p.id + "')\">Editar</button></div></div>";
+       "<div class='row'><button class='btn alt' style='padding:6px 10px' onclick=\"openAvisos('' + p.id + '')\">Stock crítico</button><button class='btn alt' style='padding:6px 10px' onclick=\"openBatch('" + p.id + "')\">Editar stock</button><button class='btn alt' style='padding:6px 12px' onclick=\"openProduct('" + p.id + "')\">Editar</button></div></div>";
   if (genders.some(x => x)){
     h += "<div class='row wrap' style='margin-top:10px;gap:6px'>" + genders.map(gen => "<button class='chip " + ((p.genero || '') === gen ? 'on' : '') + "' onclick=\"pickGender(" + gi + ",'" + gen + "')\">" + (gen || 'SIN GÉNERO') + "</button>").join('') + "</div>";
   }
@@ -965,7 +1200,7 @@ function prodCard(p){
         <div><div class="title">${esc(p.name)}${p.color ? ' · ' + esc(p.color) : ''}</div><span class="pill">${esc(p.code)}</span> <span class="pill">${esc(p.bodega || 'GENERAL')}</span></div>
       </div>
       <div class="row">
-        <button class="btn alt" style="padding:6px 10px" onclick="openBatch('${p.id}')">Varias tallas</button>
+        <button class="btn alt" style="padding:6px 10px" onclick="openBatch('${p.id}')">Editar stock</button>
         <button class="btn alt" style="padding:6px 12px" onclick="openProduct('${p.id}')">Editar</button>
       </div>
     </div>`;
@@ -1007,7 +1242,6 @@ $('pPhotoIn').addEventListener('change', async e => {
 function saveProduct(){
   const name = $('pName').value.trim().toUpperCase();
   if (!name) return alert('Falta el nombre. Escríbelo en el primer recuadro.');
-  if (!pPhoto) return alert('Falta la foto del producto. Toca el botón Tomar o elegir foto y saca una foto.');
   const code = $('pCode').value.trim().toUpperCase();
   if (editP){ editP.name = name; editP.photo = pPhoto; editP.code = code || editP.code; }
   else db.products.push({id: uid(), name, code: code || (newCode()), photo: pPhoto, sizes: []});
@@ -1050,15 +1284,17 @@ function openSize(pid, sid){
   if (editS) JsBarcode($('sSvg'), editS.bc, {format:'CODE128', width:2, height:70, fontSize:14, margin:6});
   dlgSize.showModal();
 }
-function saveSize(){
+async function saveSize(){
   const mv = $('sMin').value.trim();
   const min = mv === '' ? null : Math.max(0, parseInt(mv) || 0);
   if (editS){
-    const name = $('sName').value.trim().toUpperCase();
-    if (!name) return alert('Falta el nombre de la talla. Por ejemplo: M o 42.');
-    editS.name = name; editS.min = min;
+    const name = $('sName').value.trim();
+    if (!name) return alert('Escribe la talla');
+    const c = await confirmSize(name);
+    if (c === null) return;
+    editS.name = c; editS.min = min; editS.minOwn = min !== null;
   } else {
-    if (!saveNewRows()) return;
+    if (!(await saveNewRows())) return;
   }
   save(); dlgSize.close(); render();
 }
@@ -1082,7 +1318,7 @@ function openCount(p, s){
 
 /* ---------- Movimientos de stock ---------- */
 function resetMoveForm(reason){
-  $('reason').value = reason || ''; $('photo').value = ''; $('mUser').value = user;
+  $('reason').value = reason || ''; $('photo').value = ''; $('mUser').value = user; $('mQtyBox').style.display = 'none'; $('mQty').value = '';
 }
 function step(pid, sid, d){ const p = findP(pid), s = findS(p, sid); requestChange(p, s, s.qty + d); }
 function manual(pid, sid, el){ const p = findP(pid), s = findS(p, sid); requestChange(p, s, parseInt(el.value) || 0); }
@@ -1095,6 +1331,7 @@ function requestChange(p, s, newQty){
   $('mCountBox').style.display = 'none';
   $('mDel').style.display = 'none';
   resetMoveForm();
+  $('mQtyBox').style.display = '';
   dlgMove.showModal(); askMotivo();
 }
 function openEditMove(id){
@@ -1106,11 +1343,18 @@ function openEditMove(id){
   $('mDeltaBox').style.display = '';
   $('mCountBox').style.display = 'none';
   $('mDelta').value = m.delta;
+  $('mQtyBox').style.display = 'none';
   $('mDel').style.display = '';
   $('reason').value = m.reason;
   $('mUser').value = m.user || user;
   $('photo').value = '';
   dlgMove.showModal(); askMotivo();
+}
+function moveQty(sign){
+  const n = Math.abs(parseInt($('mQty').value));
+  if (!n || !mctx || mctx.mode !== 'new') return alert('Escribe primero cuántas unidades.');
+  mctx.newQty = mctx.s.qty + sign * n;
+  $('moveTitle').innerHTML = esc(mctx.p.name) + ' · ' + esc(mctx.s.name) + ': ' + mctx.s.qty + ' → ' + mctx.newQty + (mctx.newQty < 0 ? ' <span class="down">(quedaría negativo)</span>' : '');
 }
 function cancelMove(){ mctx = null; dlgMove.close(); render(); }
 async function confirmMove(){
@@ -1134,6 +1378,7 @@ async function confirmMove(){
     if (isNaN(newQty)) return alert('Falta la cantidad contada. Escribe cuántas unidades hay en la caja.');
     if (newQty < 0 && !(await askYes('El stock quedaría en ' + newQty + '. ¿Confirmar de todas formas?'))) return;
     const delta = newQty - s.qty;
+    if (Math.abs(delta) > 50 && !photo) return alert('La foto es obligatoria porque estás haciendo un cambio muy grande (' + Math.abs(delta) + ' unidades). Agrega una foto de respaldo.');
     s.qty = newQty;
     db.moves.unshift({id: uid(), date: new Date().toISOString(), pid: p.id, sid: s.id, product: p.name, size: s.name, delta, newQty, reason, photo, user: who});
   }
@@ -1178,6 +1423,8 @@ async function confirmBatch(){
   if (neg.length && !(await askYes('Quedarían en negativo: ' + neg.map(c => c.s.name).join(', ') + '. ¿Confirmar de todas formas?'))) return;
   const file = $('batchPhoto').files[0];
   const photo = file ? await shrink(file) : null;
+  const bigTotal = changes.reduce((a, c) => a + Math.abs(c.d), 0);
+  if (bigTotal > 50 && !photo) return alert('La foto es obligatoria porque estás haciendo un cambio muy grande (' + bigTotal + ' unidades). Agrega una foto de respaldo.');
   changes.forEach(({s, d}, i) => {
     s.qty += d;
     db.moves.unshift({id: uid(), date: new Date().toISOString(), pid: p.id, sid: s.id, product: p.name, size: s.name, delta: d, newQty: s.qty, reason, photo: i === 0 ? photo : null, user: who, batch: true});
@@ -1261,7 +1508,8 @@ function matrixRows(){
     return {p: p, cells: cells, total: p.sizes.reduce((a, s) => a + s.qty, 0), dup: dupCount[idKey(p)] > 1};
   }).filter(r => norm(r.p.name + ' ' + r.p.code + ' ' + (r.p.color || '') + ' ' + (r.p.genero || '') + ' ' + (r.p.bodega || '')).includes(norm(filt)))
     .filter(r => !matColor || (r.p.color || '') === matColor)
-    .filter(r => !matGen || (r.p.genero || '') === matGen);
+    .filter(r => !matGen || (r.p.genero || '') === matGen)
+    .filter(r => (r.p.name || '').trim() !== '');
   const keyOf = r => {
     if (sortKey === 'product') return norm(r.p.name);
     if (sortKey === 'color') return norm(r.p.color || '');
@@ -1296,7 +1544,7 @@ function histView(){
   return `<div class="card">
     
     <div class="row wrap" style="margin-bottom:10px">
-      <input placeholder="Producto (ej: delantal)" value="${esc(histF.prod)}" oninput="histF.prod=this.value;histBody()" style="flex:2;min-width:140px">
+      <input placeholder="Buscar movimiento" value="${esc(histF.prod)}" oninput="histF.prod=this.value;histBody()" style="flex:2;min-width:140px">
       <select onchange="histF.size=this.value;histBody()" style="flex:1;min-width:100px"><option value="">Todas las tallas</option>${names.map(n => `<option value="${esc(n)}" ${histF.size === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <select onchange="histF.user=this.value;histBody()" style="flex:1;min-width:100px"><option value="">Todos</option>${users.map(u => `<option value="${esc(u)}" ${histF.user === u ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select>
       <button class="btn alt" onclick="exportHist()">Exportar CSV</button>
@@ -1305,13 +1553,9 @@ function histView(){
   </div>`;
 }
 function histRows(){
-  return db.moves.filter(m => (!histF.size || m.size === histF.size) && (!histF.user || m.user === histF.user) && norm(m.product).includes(norm(histF.prod)));
+  return db.moves.filter(m => (!histF.size || m.size === histF.size) && (!histF.user || m.user === histF.user) && norm(m.product + ' ' + (m.reason || '') + ' ' + (m.user || '') + ' ' + (m.size || '')).includes(norm(histF.prod)));
 }
-function histBody(){
-  const el = $('hlist'); if (!el) return;
-  const rows = histRows();
-  el.innerHTML = rows.length ? rows.slice(0, 300).map(moveRow).join('') : '<div class="muted" style="padding:10px 0">Sin movimientos con esos filtros.</div>';
-}
+
 function exportHist(){
   const q = String.fromCharCode(34);
   const head = ['Fecha','Producto','Talla','Cambio','Stock resultante','Motivo','Usuario','Foto'];
@@ -1565,17 +1809,18 @@ function addRow(){
   tr.innerHTML = '<td><input data-f="n" placeholder="Ej: M"></td><td><input data-f="q" type="number" min="0" placeholder="0" style="width:90px"></td><td><input data-f="m" type="number" min="0" placeholder="—" style="width:90px"></td>';
   $('sRows').appendChild(tr);
 }
-function saveNewRows(){
+async function saveNewRows(){
   const items = [...document.querySelectorAll('#sRows tr')].map(tr => ({
-    n: tr.querySelector('[data-f=n]').value.trim().toUpperCase(),
+    n: tr.querySelector('[data-f=n]').value.trim(),
     q: parseInt(tr.querySelector('[data-f=q]').value) || 0,
     m: tr.querySelector('[data-f=m]').value.trim()
   })).filter(x => x.n);
-  if (!items.length){ alert('Falta la talla. Escribe, por ejemplo, S, M o L en la primera fila.'); return false; }
+  if (!items.length){ alert('Escribe al menos una talla en la tabla'); return false; }
+  for (const x of items){ const c = await confirmSize(x.n); if (c === null) return false; x.n = c; }
   let added = 0;
   items.forEach(x => {
-    if (editP.sizes.some(s => norm(s.name) === norm(x.n))) return;
-    editP.sizes.push({id: uid(), name: x.n, qty: Math.max(0, x.q), min: x.m === '' ? null : Math.max(0, parseInt(x.m) || 0), bc: newBc()});
+    if (editP.sizes.some(s => normName(s.name) === normName(x.n))) return;
+    editP.sizes.push({id: uid(), name: x.n, qty: Math.max(0, x.q), min: x.m === '' ? null : Math.max(0, parseInt(x.m) || 0), minOwn: x.m !== '', bc: 'S' + (++db.seq)});
     added++;
   });
   if (!added){ alert('Esas tallas ya existen en este producto.'); return false; }
@@ -1637,7 +1882,12 @@ function importBackup(){
 }
 
 /* ---------- Más opciones ---------- */
-function openMore(){ document.getElementById('dlgMore').showModal(); }
+function openMore(){
+  const d = document.getElementById('dlgMore'); let e = document.getElementById('moreInfo');
+  if (!e){ e = document.createElement('div'); e.id = 'moreInfo'; e.className = 'muted'; e.style.marginBottom = '8px'; d.firstElementChild.prepend(e); }
+  e.textContent = [$('online').textContent, $('space').textContent].filter(Boolean).join(' · ');
+  d.showModal();
+}
 
 /* ---------- Copia en Excel con fecha ---------- */
 function exportExcel(){
@@ -2044,16 +2294,7 @@ function invSet(i, k, v){
   renderInv();
 }
 function labelOf(x){ return x.name + (x.genero ? ' · ' + x.genero : '') + (x.color ? ' · ' + x.color : '') + ' · ' + (x.bodega || 'GENERAL'); }
-function invQuickCreate(i){
-  const l = invDraft.lines[i];
-  const color = detectColor(l.full || l.raw || l.name);
-  const name = (cleanLineName(l.name) || String(l.name).split('.')[0]).replace(/\s+/g, ' ').trim().toUpperCase();
-  const p = {id: uid(), name: name, code: newCode(), color: color || null, genero: detectGender(l.full || l.raw || l.name) || null, bodega: 'GENERAL', photo: null, sizes: []};
-  db.products.push(p);
-  l.pid = p.id;
-  if (!l.size) l.size = 'UNICA';
-  renderInv();
-}
+function invQuickCreate(i){ openQC('inv', i); }
 function invPick(i, text){
   const t = String(text || '').trim();
   let pid = '';
@@ -2154,7 +2395,7 @@ function factView(){
   const rows = list.map(i => '<div class="mv"><div class="info"><div><b>N° ' + esc(i.number) + '</b> · ' + fmtDate(i.date) + ' · ' + esc(i.user || '') + '</div><div class="muted">' + esc(i.status) + ' · ' + (i.lines || []).length + ' líneas · ' + (i.pending || []).length + ' pendientes' + (i.orderRef ? ' · OC ' + esc(i.orderRef) : '') + '</div></div>' +
     (i.photo ? '<button class="thumb" onclick="invPhoto(\'' + i.id + '\')">' + (i.photo.startsWith('data:application/pdf') ? '<span style="font-size:12px;font-weight:700">PDF</span>' : '<img src="' + i.photo + '" alt="">') + '</button>' : '') +
     (i.status === 'CONFIRMADA' ? '<button class="btn bad" style="padding:6px 10px" onclick="invDelete(\'' + i.id + '\')">Borrar</button>' : '') + '</div>').join('');
-  return '<div class="row wrap" style="margin-bottom:12px;gap:8px"><button class="btn big-add" style="flex:1;background:#315E68" onclick="openInvPhoto()"> Cargar factura</button><button class="btn alt" style="flex:1" onclick="openInvManual()">Descontar a mano</button></div>' +
+  return '<div class="row wrap" style="margin-bottom:12px;gap:8px"><button class="btn big-add" style="flex:1;background:#202020" onclick="openInvPhoto()"> Cargar factura</button><button class="btn alt" style="flex:1" onclick="openInvManual()">Descontar a mano</button></div>' +
     '<div class="row wrap" style="margin-bottom:10px;gap:6px">' + ['todas','confirmadas','anuladas'].map(f => '<button class="chip ' + (filt === f ? 'on' : '') + '" onclick="invFilt=\'' + f + '\';render()">' + f.charAt(0).toUpperCase() + f.slice(1) + '</button>').join('') + '</div>' +
     '<div class="card">' + (rows || '<div class="muted">No hay facturas en esta vista.</div>') + '</div>';
 }
@@ -2294,16 +2535,7 @@ function ordPick(i, text){
   const hit = db.products.find(x => labelOf(x) === t);
   ordSet(i, 'pid', hit ? hit.id : '');
 }
-function ordQuickCreate(i){
-  const l = ordDraft.lines[i];
-  const color = detectColor(l.desc);
-  const name = (cleanLineName(l.desc) || l.desc.split('.')[0]).replace(/\s+/g, ' ').trim().toUpperCase();
-  const p = {id: uid(), name: name, code: newCode(), color: color || null, genero: detectGender(l.desc) || null, bodega: 'GENERAL', photo: null, sizes: []};
-  db.products.push(p);
-  l.pid = p.id;
-  if (!l.size) l.size = 'UNICA';
-  renderOrd();
-}
+function ordQuickCreate(i){ openQC('ord', i); }
 function renderOrd(){
   if (!ordDraft) return;
   $('ordLines').innerHTML = ordDraft.lines.map((l, i) => {
@@ -2404,7 +2636,7 @@ function ordView(){
       "<div class='muted'>" + done + " de " + tot + " unidades facturadas · " + esc(o.source || '') + " · " + fmtDate(o.date) + "</div></div>" + acts + "</div>";
   }).join('');
   return "<div class='help'>Recomendado: sube la orden en <b>PDF</b>. Sale más exacta que el Excel.</div>" +
-    "<div class='row wrap' style='margin-bottom:12px;gap:8px'><button class='btn big-add' style='flex:1;background:#315E68' onclick='ordLoadFile()'> Cargar orden (PDF)</button><button class='btn alt' style='flex:1' onclick='openOrdManual()'>Orden a mano</button></div>" +
+    "<div class='row wrap' style='margin-bottom:12px;gap:8px'><button class='btn big-add' style='flex:1;background:#202020' onclick='ordLoadFile()'> Cargar orden (PDF)</button><button class='btn alt' style='flex:1' onclick='openOrdManual()'>Orden a mano</button></div>" +
     "<div class='card'>" + (rows || "<div class='muted'>No hay órdenes de compra cargadas.</div>") + "</div>";
 }
 async function ordDeleteOne(id){
@@ -2580,7 +2812,10 @@ async function unlock(){
     saveSess(j);
     sess.username = u; localStorage.setItem('inv-sess', JSON.stringify(sess));
     location.reload();
-  } catch(err){ document.getElementById('lockMsg').textContent = 'Usuario o clave incorrectos.'; }
+  } catch(err){
+    const m = String((err && err.message) || err);
+    document.getElementById('lockMsg').textContent = /invalid login|credentials|Error 400/i.test(m) ? 'Usuario o clave incorrectos.' : 'No pude conectar con el servidor (' + m + '). Abre la app desde su enlace oficial y revisa tu internet.';
+  }
 }
 function isAdminUI(){ return !!sess && ['santiago','alejandro'].includes((sess.username || '').toLowerCase()); }
 function showChange(){ document.getElementById('chg').style.display = 'flex'; document.getElementById('chgCancel').style.display = (sess && sess.mustChange) ? 'none' : ''; setTimeout(() => document.getElementById('chgA').focus(), 200); }
@@ -2825,7 +3060,7 @@ function updBell(){
   const b = $('bell'); if (!b) return;
   const low = lowSizes().length, sh = shortageList();
   const n = low + sh.length;
-  b.innerHTML = "<span class='ic'>" + svgIcon('bell', 18) + "</span><span>Alertas " + n + "</span>";
+  b.innerHTML = "<span class='ic'>" + svgIcon('bell', 18) + "</span><span>Alertas " + n + "</span><span class='tdesc'>Stock bajo y faltantes</span>";
   const red = sh.some(x => x.pct >= 0.2);
   b.style.background = red ? '#C62828' : (n ? '#B7791F' : '');
   b.style.color = n ? '#fff' : '';
@@ -2916,6 +3151,343 @@ function motivoSi(target, boxId){
 }
 function motivoNo(target, boxId){ $(target).value = ''; $(boxId).style.display = 'none'; $(target).focus(); }
 
+/* ---------- Tallas equivalentes y avisos por producto ---------- */
+const SIZE_CANON = {'XXL':'2XL','XXXL':'3XL','XXXXL':'4XL','XXXXXL':'5XL','XXXXXXL':'6XL','ÚNICO':'UNICA','ÚNICA':'UNICA','UNICO':'UNICA'};
+function canonSize(n){ const u = String(n || '').trim().toUpperCase(); return SIZE_CANON[u] || u; }
+function mergeSizeAliases(){
+  db.avisos = db.avisos || {};
+  const sidName = {};
+  db.products.forEach(p => {
+    const out = [];
+    p.sizes.forEach(s => {
+      const c = db.avisos.__unif ? canonSize(s.name) : String(s.name).trim().toUpperCase();
+      s.name = c;
+      const ex = out.find(x => x.name === c);
+      if (ex){ ex.qty += s.qty; if (ex.min == null) ex.min = s.min; (db.moves || []).forEach(m => { if (m.sid === s.id) m.sid = ex.id; }); }
+      else out.push(s);
+    });
+    p.sizes = out;
+    const av = db.avisos[p.id];
+    p.sizes.forEach(s => { if (!s.minOwn) s.min = av != null ? av : null; });
+    p.sizes.forEach(s => { sidName[s.id] = s.name; });
+  });
+  (db.moves || []).forEach(m => { if (sidName[m.sid]) m.size = sidName[m.sid]; });
+}
+function openAvisos(pid){
+  const p = pid ? findP(pid) : null;
+  $('avisosBuscar').value = p ? p.name : '';
+  openAvisosList();
+  dlgAvisos.showModal();
+}
+function openAvisosList(){
+  db.avisos = db.avisos || {};
+  const q = norm($('avisosBuscar').value || '').trim();
+  const list = db.products.filter(p => !q || norm(p.name + ' ' + (p.color || '') + ' ' + (p.genero || '')).includes(q));
+  $('avisosList').innerHTML = list.map(p => {
+    const def = db.avisos[p.id];
+    const sizes = sortedSizes(p).map(s => "<label class='sz-c'>" + esc(s.name) + "<input type='number' min='0' inputmode='numeric' value='" + (s.minOwn ? s.min : '') + "' placeholder='" + (def != null ? def : '—') + "' onchange=\"setCritico('" + s.id + "', this.value)\"></label>").join('');
+    return "<div class='card' style='padding:12px'>" +
+      "<div class='title'>" + esc(p.name) + (p.color ? ' · ' + esc(p.color) : '') + "</div>" +
+      "<div class='row wrap' style='margin:10px 0;gap:10px'><b>Mínimo del producto:</b><input type='number' min='0' inputmode='numeric' style='width:90px' value='" + (def != null ? def : '') + "' placeholder='—' onchange=\"setAviso('" + p.id + "', this.value)\"><span class='muted'>Avisa cuando cualquier talla llegue a este número.</span></div>" +
+      "<details><summary class='muted'>Cambiar el mínimo de una talla específica</summary><div class='row wrap' style='gap:8px;margin-top:8px'>" + (sizes || "<span class='muted'>Sin tallas todavía.</span>") + "</div></details></div>";
+  }).join('') || "<div class='muted'>No hay productos con ese texto.</div>";
+}
+function setAviso(pid, v){
+  const p = findP(pid); if (!p) return;
+  if (v === '' || v == null) delete db.avisos[pid];
+  else db.avisos[pid] = Math.max(0, parseInt(v) || 0);
+  p.sizes.forEach(s => { if (!s.minOwn) s.min = db.avisos[pid] != null ? db.avisos[pid] : null; });
+  save(); render(); openAvisosList();
+}
+function setCritico(sid, v){
+  const hit = allSizes().find(x => x.s.id === sid); if (!hit) return;
+  const s = hit.s, p = hit.p;
+  if (v === '' || v == null){ s.minOwn = false; s.min = db.avisos[p.id] != null ? db.avisos[p.id] : null; }
+  else { s.minOwn = true; s.min = Math.max(0, parseInt(v) || 0); }
+  save(); render(); openAvisosList();
+}
+
+/* ---------- Confirmar tallas escritas de otra forma ---------- */
+function sizeSuggest(u){
+  const m = u.match(/^(\d+)\s*X+L$/);
+  if (m) return (+m[1]) + 'XL';
+  const k = (u.match(/^(X{2,})L$/) || [])[1];
+  return k ? k.length + 'XL' : null;
+}
+async function confirmSize(name){
+  const u = String(name).trim().toUpperCase();
+  return u;
+  const sug = sizeSuggest(u);
+  if (!sug || sug === u) return u;
+  const ok = await askYes('¿Te refieres a ' + sug + '? (escribiste ' + u + ')');
+  return ok ? sug : null;
+}
+const CAP_TEXT = {
+  prod: 'Cada tarjeta es un producto. Toca un número para cambiarlo, o usa + y − para sumar o restar.',
+  cal: 'Movimientos de cada día. Toca un día para ver qué pasó.',
+  tabla: 'Una fila por color. Toca una celda para cambiar el stock de esa talla.',
+  dash: 'Lo que pasó en el último día, las tareas de todos y qué tiene stock crítico.',
+  proc: 'Lo que salió a bordado, estampado o taller y todavía no vuelve. A los 7 días te avisa.',
+  hist: 'Todos los cambios hechos, con quién y cuándo. Puedes filtrarlos.',
+  trash: 'Productos borrados. Se pueden recuperar durante 30 días.',
+  ord: 'Órdenes de compra: lo que pidió el cliente y cuánto falta.',
+  fact: 'Facturas cargadas. Carga una desde PDF, o descuenta a mano.'
+};
+/* ---------- Crear producto rápido con stock inicial ---------- */
+let qcCtx = null;
+function openQC(kind, i){
+  const l = (kind === 'ord' ? ordDraft : invDraft).lines[i];
+  const raw = kind === 'ord' ? l.desc : l.name, src = kind === 'ord' ? l.desc : (l.full || l.raw || l.name);
+  qcCtx = {kind: kind, i: i};
+  $('qcName').value = (cleanLineName(raw) || String(raw).split('.')[0]).replace(/\s+/g, ' ').trim().toUpperCase();
+  $('qcColor').value = detectColor(src) || '';
+  $('qcGen').value = detectGender(src) || '';
+  $('qcSize').value = l.size || '';
+  $('qcQty').value = '';
+  dlgQC.showModal();
+}
+async function saveQC(){
+  const name = $('qcName').value.trim().toUpperCase();
+  if (!name) return alert('Falta el nombre del producto.');
+  const size = await confirmSize($('qcSize').value.trim() || 'UNICA');
+  if (size === null) return;
+  const qty = Math.max(0, parseInt($('qcQty').value) || 0), kind = qcCtx.kind;
+  if (kind === 'inv' && !(await askYes('Este producto no está en el inventario. ¿Crearlo con stock inicial ' + qty + '?'))) return;
+  const p = {id: uid(), name: name, code: newCode(), color: $('qcColor').value.trim().toUpperCase() || null, genero: $('qcGen').value || null, bodega: 'GENERAL', photo: null, sizes: []};
+  const s = {id: uid(), name: size, qty: qty, min: null, minOwn: false, bc: 'S' + (++db.seq)};
+  p.sizes.push(s); db.products.push(p);
+  if (qty > 0) db.moves.unshift({id: uid(), date: new Date().toISOString(), pid: p.id, sid: s.id, product: p.name, size: s.name, delta: qty, newQty: qty, reason: kind === 'ord' ? 'ALTA POR ORDEN DE COMPRA' : 'ALTA POR FACTURA', photo: null, user: (user || '').toUpperCase()});
+  const l = (kind === 'ord' ? ordDraft : invDraft).lines[qcCtx.i];
+  l.pid = p.id; l.size = size;
+  save(); dlgQC.close();
+  if (kind === 'ord') renderOrd(); else renderInv();
+}
+
+/* ---------- Tallas: 2XL, 3XL, 4XL (unión con vista previa) ---------- */
+async function unifySizes(){
+  let ren = 0, merges = 0;
+  db.products.forEach(p => { const seen = {}; p.sizes.forEach(s => { const c = canonSize(s.name); if (c !== String(s.name).trim().toUpperCase()) ren++; if (seen[c]) merges++; seen[c] = 1; }); });
+  if (!ren && !merges) return alert('No hay tallas por unir.');
+  if (!(await askYes('Se renombrarán ' + ren + ' tallas (XXL → 2XL, XXXL → 3XL, XXXXL → 4XL) y ' + merges + ' tallas repetidas se sumarán en una sola. El historial se conserva. Descarga antes un respaldo desde Más. ¿Continuar?'))) return;
+  db.avisos = db.avisos || {}; db.avisos.__unif = true;
+  save(); render(); alert('Tallas unidas.');
+}
+
+/* ---------- Productos sin nombre ---------- */
+async function reviewUnnamed(){
+  const list = db.products.filter(p => !(p.name || '').trim());
+  if (!list.length) return alert('No hay productos sin nombre.');
+  for (const p of list){
+    const u = p.sizes.reduce((a, s) => a + s.qty, 0);
+    if (await askYes('Producto sin nombre · código ' + p.code + ' · ' + p.sizes.length + ' tallas · ' + u + ' unidades. ¿Moverlo a la papelera?')){
+      db.trash.push(Object.assign({}, p, {deletedAt: Date.now()}));
+      db.products = db.products.filter(x => x !== p);
+    }
+  }
+  save(); render();
+}
+
+/* ---------- Movimientos: seleccionar y borrar varios ---------- */
+let histSel = null;
+function histToggleSel(){ histSel = histSel ? null : new Set(); histBody(); }
+function histPick(id, on){ if (on) histSel.add(id); else histSel.delete(id); histBody(); }
+async function histDeleteSel(){
+  const n = histSel.size; if (!n) return;
+  if (!(await askYes('¿Eliminar ' + n + ' movimientos? El stock vuelve a como estaba antes de cada cambio.'))) return;
+  db.moves.filter(m => histSel.has(m.id)).forEach(m => { const q = findP(m.pid), s = q ? findS(q, m.sid) : null; if (s) s.qty -= m.delta; });
+  db.moves = db.moves.filter(m => !histSel.has(m.id));
+  histSel = null; save(); render();
+}
+function histBody(){
+  const el = $('hlist'); if (!el) return;
+  const rows = histRows();
+  const bar = `<div class="row wrap" style="gap:8px;margin-bottom:10px"><button class="btn alt" onclick="histToggleSel()">${histSel ? 'Cancelar selección' : 'Seleccionar varios'}</button>${histSel && histSel.size ? `<button class="btn bad" onclick="histDeleteSel()">Eliminar ${histSel.size} seleccionados</button>` : ''}</div>`;
+  el.innerHTML = bar + (rows.length ? rows.slice(0, 300).map(m => histSel ? `<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" style="width:22px;height:22px;min-height:0;flex:none" ${histSel.has(m.id) ? 'checked' : ''} onchange="histPick('${m.id}',this.checked)"><div style="flex:1;min-width:0">${moveRow(m)}</div></label>` : moveRow(m)).join('') : '<div class="muted" style="padding:10px 0">Sin movimientos con esos filtros.</div>');
+}
+
+/* ---------- Registrar movimiento por tipo ---------- */
+const REG_TYPES = [
+  ['proc', 'Sale a bordado, estampado o taller', 'Queda en proceso y se espera de vuelta', -1],
+  ['back', 'Vuelve a bodega', 'Lo que estaba afuera regresa', 1],
+  ['desp', 'Despacho con factura', 'Salida definitiva: pide factura y cliente', -1],
+  ['count', 'Corrección de conteo', 'Escribe lo que contaste y la app calcula la diferencia', 0],
+  ['in', 'Entrada', 'Compra, taller u otra entrada con tu motivo', 1],
+  ['out', 'Otra salida', 'Salida con tu propio motivo', -1]
+];
+let regP = null, regK = null, regDest = '';
+const TXT = s => String(s || '').trim().toUpperCase();
+function regTokens(q){ return norm(q).split(/\s+/).filter(Boolean).map(t => ({bca:'blanc', bco:'blanc'}[t] || t)); }
+function cliNames(){ return [...new Set((db.clients || []).map(c => typeof c === 'string' ? c : (c.name || c.client || '')).filter(Boolean))]; }
+function openReg(){ regStep(1); regP = null; regK = null; $('regQ').value = ''; $('regBuscar').style.display = ''; $('regForm').style.display = 'none'; $('regOk').style.display = 'none'; regSearch(); dlgReg.showModal(); setTimeout(() => $('regQ').focus(), 100); }
+function regSearch(){
+  const t = regTokens($('regQ').value);
+  const hay = p => norm(p.name + ' ' + (p.color || '') + ' ' + (p.genero || '') + ' ' + (p.bodega || '') + ' ' + p.code + ' ' + p.sizes.map(s => s.name).join(' '));
+  const sc = db.products.filter(p => (p.name || '').trim()).map(p => { const hh = hay(p); return {p: p, s: t.filter(w => hh.includes(w)).length}; }).filter(x => !t.length || x.s > 0).sort((a, b) => b.s - a.s).slice(0, 40);
+  const partial = t.length && sc.length && sc[0].s < t.length;
+  $('regList').innerHTML = (partial ? '<div class="muted" style="margin-bottom:8px">Ningún producto tiene todas esas palabras. Te muestro los más parecidos.</div>' : '') + (sc.map(x => `<button class="reg-item" onclick="regPick('${x.p.id}')"><b>${esc(x.p.name)}</b><small>${esc([x.p.color, x.p.genero, x.p.bodega].filter(Boolean).join(' · '))} · ${x.p.sizes.reduce((a, s) => a + s.qty, 0)} unidades</small></button>`).join('') || '<div class="muted">No encontré productos con eso. Prueba con menos palabras.</div>');
+}
+function regPick(pid){
+  regP = findP(pid); regK = null;
+  $('regBuscar').style.display = 'none'; $('regForm').style.display = ''; $('regOk').style.display = 'none'; $('regBody').style.display = 'none';
+  $('regHead').textContent = labelOf(regP);
+  $('regTypes').innerHTML = '<div class="muted" style="margin-bottom:6px">Toca lo que pasó con este producto</div>' + REG_TYPES.map(t => `<button class="reg-type ${t[3] > 0 ? 'tin' : t[3] < 0 ? 'tout' : ''}" onclick="regType('${t[0]}')"><span class="tag">${t[3] > 0 ? 'ENTRADA' : t[3] < 0 ? 'SALIDA' : 'AJUSTE'}</span><b>${t[1]}</b><small>${t[2]}</small></button>`).join('');
+  regStep(2);
+  $('regTypes').style.display = ''; $('regUser').value = user || '';
+}
+function regStep(n){ document.querySelectorAll('#regSteps span').forEach((s, i) => { s.classList.toggle('on', i === n - 1); s.classList.toggle('done', i < n - 1); }); dlgReg.classList.remove('mv-in', 'mv-out'); if (n < 3) $('regOk').classList.remove('ready'); }
+function regColor(){ const T = REG_TYPES.find(t => t[0] === regK); let s = T ? T[3] : 0; if (regK === 'count') s = Math.sign(regLines().reduce((a, x) => a + x.n, 0)); dlgReg.classList.toggle('mv-in', s > 0); dlgReg.classList.toggle('mv-out', s < 0); $('regOk').textContent = s > 0 ? 'Guardar entrada' : s < 0 ? 'Guardar salida' : 'Guardar movimiento'; $('regOk').classList.toggle('ready', regLines().length > 0); }
+function regBack(){ regStep(1); regP = null; regK = null; $('regBuscar').style.display = ''; $('regForm').style.display = 'none'; $('regOk').style.display = 'none'; }
+function regType(k){
+  regK = k; regDest = ''; const T = REG_TYPES.find(t => t[0] === k);
+  $('regTypes').style.display = 'none'; $('regBody').style.display = ''; $('regOk').style.display = '';
+  regStep(3); $('regTypeTitle').textContent = T[1]; $('regTypeTitle').className = 'title mvtitle ' + (T[3] > 0 ? 'tin' : T[3] < 0 ? 'tout' : ''); $('regReason').value = ''; $('regPhoto').value = ''; $('regTotal').textContent = '';
+  const free = k === 'in' || k === 'out';
+  $('regReason').style.display = free ? '' : 'none'; $('regReasonL').style.display = free ? '' : 'none';
+  let ex = '';
+  if (k === 'proc') ex = '<div class="muted">¿A dónde va?</div><div class="row wrap" style="gap:8px;margin:6px 0">' + ['Bordado', 'Estampado', 'Taller', 'Otro'].map(d => `<button class="btn alt dchip" data-d="${d}" onclick="regSetDest('${d}')">${d}</button>`).join('') + '</div>';
+  if (k === 'desp') ex = '<label class="muted" for="regFact">Número de factura</label><input id="regFact" placeholder="Ej: 1234"><label class="muted" for="regCli">Cliente</label><input id="regCli" list="cliList" placeholder="Nombre del cliente">';
+  $('regExtra').innerHTML = ex; $('cliList').innerHTML = cliNames().map(n => `<option value="${esc(n)}">`).join('');
+  const m = window.lastMotive, box = $('regMotivoAsk');
+  if (free && m && Date.now() - m.at <= 60 * 60000 && m.user === (user || '').toUpperCase()){ $('regMotivoTxt').textContent = '¿Es el mismo motivo?  "' + m.reason + '"'; box.style.display = ''; } else box.style.display = 'none';
+  if (k === 'back'){
+    const open = db.transito.filter(x => x.status === 'open' && x.pid === regP.id);
+    $('regSizes').innerHTML = open.map(x => `<div class="reg-size"><span class="nm">${esc(x.size)}</span><span class="muted">Afuera: ${x.qty} · ${esc(x.dest)}</span><input type="number" min="0" inputmode="numeric" data-tid="${x.id}" placeholder="0" oninput="regTot()"><button class="btn alt q" onclick="regAll('${x.id}')">Todo</button></div>`).join('') || '<div class="muted">No hay nada en proceso de este producto.</div>';
+    if (!open.length) $('regOk').style.display = 'none';
+  } else {
+    $('regSizes').innerHTML = sortedSizes(regP).map(s => `<div class="reg-size"><span class="nm">${esc(s.name)}</span><span class="muted">Stock: ${s.qty}</span><input type="number" min="0" inputmode="numeric" data-sid="${s.id}" placeholder="${k === 'count' ? s.qty : '0'}" oninput="regTot()">` + (k === 'count' ? '<span class="muted">contaste</span>' : `<button class="btn alt q" onclick="regAdd('${s.id}',1)">+1</button><button class="btn alt q" onclick="regAdd('${s.id}',5)">+5</button><button class="btn alt q" onclick="regAdd('${s.id}',10)">+10</button>`) + '</div>').join('') || '<div class="muted">Este producto no tiene tallas.</div>';
+  }
+  regColor();
+}
+function regSetDest(d){ regDest = d; document.querySelectorAll('.dchip').forEach(b => b.classList.toggle('on', b.dataset.d === d)); }
+function regAdd(sid, n){ const i = document.querySelector('#regSizes input[data-sid="' + sid + '"]'); i.value = (parseInt(i.value) || 0) + n; regTot(); }
+function regAll(tid){ const i = document.querySelector('#regSizes input[data-tid="' + tid + '"]'); i.value = db.transito.find(x => x.id === tid).qty; regTot(); }
+function regLines(){
+  if (regK === 'back') return [...document.querySelectorAll('#regSizes input[data-tid]')].map(i => ({t: db.transito.find(x => x.id === i.dataset.tid), n: Math.max(0, parseInt(i.value) || 0)})).filter(x => x.t && x.n > 0);
+  return [...document.querySelectorAll('#regSizes input[data-sid]')].map(i => { const s = regP.sizes.find(x => x.id === i.dataset.sid), v = i.value.trim(); return {s: s, n: regK === 'count' ? (v === '' ? 0 : Math.max(0, parseInt(v) || 0) - s.qty) : Math.max(0, parseInt(v) || 0)}; }).filter(x => x.n !== 0);
+}
+function regTot(){ regColor(); const t = regLines().reduce((a, x) => a + Math.abs(x.n), 0); $('regTotal').textContent = t ? 'Total del cambio: ' + t + ' unidades' + (t > 50 ? ' · pide foto de respaldo' : '') : ''; }
+function addMove(p, s, delta, reason, photo, who){ s.qty += delta; db.moves.unshift({id: uid(), date: new Date().toISOString(), pid: p.id, sid: s.id, product: p.name, size: s.name, delta: delta, newQty: s.qty, reason: reason, photo: photo || null, user: who, edited: false, photoPurged: false}); }
+async function regConfirm(){
+  const k = regK, T = REG_TYPES.find(t => t[0] === k), L = regLines();
+  if (!L.length) return alert(k === 'count' ? 'Escribe lo que contaste en al menos una talla.' : 'Escribe cuántas unidades.');
+  let reason = '', dest = regDest, fact = '', cli = '';
+  if (k === 'proc'){ if (!dest) return alert('Elige a dónde va: Bordado, Estampado, Taller u Otro.'); reason = 'SALE A ' + TXT(dest); }
+  if (k === 'desp'){ fact = TXT($('regFact').value); cli = TXT($('regCli').value); if (!fact) return alert('Falta el número de factura.'); if (!cli) return alert('Falta el cliente.'); reason = 'DESPACHO FACTURA N° ' + fact + ' · CLIENTE ' + cli; }
+  if (k === 'count') reason = 'CORRECCIÓN DE CONTEO';
+  if (k === 'in' || k === 'out'){ reason = TXT($('regReason').value); if (!reason) return alert('Falta el motivo. Escribe por qué cambia el stock, por ejemplo: factura 1234.'); }
+  if (T[3] < 0){ const bad = L.find(x => x.n > x.s.qty); if (bad) return alert('No se guardó: en la talla ' + bad.s.name + ' hay ' + bad.s.qty + ' unidades y quieres sacar ' + bad.n + '.'); }
+  if (k === 'back'){ const bad = L.find(x => x.n > x.t.qty); if (bad) return alert('No se guardó: de la talla ' + bad.t.size + ' hay ' + bad.t.qty + ' afuera y marcas ' + bad.n + '.'); }
+  const who = TXT($('regUser').value); if (!who) return alert('Falta tu nombre. Escribe quién hace el cambio.');
+  const total = L.reduce((a, x) => a + Math.abs(x.n), 0), f = $('regPhoto').files[0];
+  if (total > 50 && !f) return alert('La foto es obligatoria porque estás haciendo un cambio muy grande (' + total + ' unidades). Agrega una foto de respaldo.');
+  const photo = f ? await shrink(f) : null;
+  db.transito = db.transito || [];
+  L.forEach((x, i) => {
+    const ph = i === 0 ? photo : null;
+    if (k === 'back'){
+      const s = regP.sizes.find(z => z.id === x.t.sid) || regP.sizes.find(z => z.name === x.t.size); if (!s) return;
+      addMove(regP, s, x.n, 'VUELVE DE ' + TXT(x.t.dest), ph, who);
+      x.t.qty -= x.n; if (x.t.qty <= 0){ x.t.qty = 0; x.t.status = 'cerrado'; x.t.cierre = 'volvio'; x.t.closedAt = new Date().toISOString(); x.t.closedBy = who; }
+    } else {
+      addMove(regP, x.s, k === 'count' ? x.n : T[3] * x.n, reason, ph, who);
+      if (k === 'proc') db.transito.push({id: uid(), pid: regP.id, sid: x.s.id, product: regP.name, color: regP.color || '', size: x.s.name, qty: x.n, dest: dest, date: new Date().toISOString(), rev: new Date().toISOString(), user: who, status: 'open'});
+    }
+  });
+  if (k === 'in' || k === 'out') window.lastMotive = {reason: reason, user: who, at: Date.now()};
+  save(); dlgReg.close(); render();
+  alert('Movimiento guardado: ' + T[1].toLowerCase() + ', ' + total + ' unidades de ' + regP.name + '.');
+}
+
+/* ---------- En proceso ---------- */
+const procDays = x => Math.floor((Date.now() - new Date(x.rev || x.date)) / 86400000);
+function procOpen(){ db.transito = db.transito || []; return db.transito.filter(x => x.status === 'open').sort((a, b) => a.date < b.date ? -1 : 1); }
+function updProcTab(){ const b = $('tabProc'); if (!b) return; const late = procOpen().filter(x => procDays(x) >= 7).length, n = procOpen().length; b.textContent = 'En proceso' + (n ? ' (' + n + ')' : '') + (late ? ' !' : ''); const bp = $('bnProc'); if (bp){ bp.textContent = 'En proceso'; bp.parentNode.classList.toggle('late', !!late); } }
+function procView(){
+  const open = procOpen(), closed = db.transito.filter(x => x.status !== 'open').sort((a, b) => (b.closedAt || '') < (a.closedAt || '') ? -1 : 1).slice(0, 10);
+  const fd = iso => new Date(iso).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
+  return '<div class="card"><div class="title">Afuera ahora (' + open.length + ')</div>' + (open.map(x => { const d = procDays(x), late = d >= 7; return `<div class="reg-size" style="align-items:flex-start"><div style="flex:1;min-width:200px"><b>${esc(x.product)}</b> · ${esc(x.color)} · talla ${esc(x.size)}<div class="muted">${x.qty} unidades · ${esc(x.dest)} · salió ${fd(x.date)} · ${esc(x.user)}</div><div class="${late ? 'late' : 'muted'}">Lleva ${d} ${d === 1 ? 'día' : 'días'} afuera${late ? ': revísalo' : ''}</div></div><div class="row wrap" style="gap:6px"><button class="btn alt q" onclick="procVolvio('${x.pid}')">Volvió</button><button class="btn alt q" onclick="procDesp('${x.id}')">Despachar</button>${late ? `<button class="btn q" onclick="procRev('${x.id}')">Revisar</button>` : ''}</div></div>`; }).join('') || '<div class="muted" style="margin-top:8px">No hay nada afuera. Cuando algo salga a bordado, estampado o taller, aparece aquí.</div>') + '</div>' +
+    (closed.length ? '<div class="card"><div class="title">Cerrados recientes</div>' + closed.map(x => `<div class="reg-size"><div style="flex:1"><b>${esc(x.product)}</b> · ${esc(x.color)} · ${esc(x.size)}<div class="muted">${x.cierre === 'despacho' ? 'Despachado · factura ' + esc(x.factura) + ' · ' + esc(x.cliente) : 'Volvió a bodega'} · ${x.closedAt ? fd(x.closedAt) : ''}</div></div></div>`).join('') + '</div>' : '');
+}
+function procVolvio(pid){ if (dlgRev.open) dlgRev.close(); openReg(); regPick(pid); regType('back'); }
+let procCtx = null;
+function procDesp(id){ procCtx = db.transito.find(x => x.id === id); if (dlgRev.open) dlgRev.close(); $('despTxt').textContent = procCtx.qty + ' unidades de ' + procCtx.product + ', talla ' + procCtx.size + '. Ya están descontadas de la bodega.'; $('dFact').value = ''; $('dCli').value = ''; $('dUser').value = user || ''; $('cliList').innerHTML = cliNames().map(n => `<option value="${esc(n)}">`).join(''); dlgDesp.showModal(); }
+function procDespOk(){
+  const f = TXT($('dFact').value), c = TXT($('dCli').value), w = TXT($('dUser').value);
+  if (!f) return alert('Falta el número de factura.'); if (!c) return alert('Falta el cliente.'); if (!w) return alert('Falta tu nombre.');
+  Object.assign(procCtx, {status: 'cerrado', cierre: 'despacho', factura: f, cliente: c, closedAt: new Date().toISOString(), closedBy: w});
+  save(); dlgDesp.close(); render();
+}
+function procRev(id){ procCtx = db.transito.find(x => x.id === id); $('revTxt').textContent = procCtx.qty + ' unidades de ' + procCtx.product + ', talla ' + procCtx.size + ' · ' + procCtx.dest + ' · lleva ' + procDays(procCtx) + ' días.'; dlgRev.showModal(); }
+function procRevOk(a){
+  if (a === 'sigue'){ procCtx.rev = new Date().toISOString(); save(); dlgRev.close(); render(); }
+  else if (a === 'volvio') procVolvio(procCtx.pid);
+  else procDesp(procCtx.id);
+}
+
+/* ---------- Resumen: productos más movidos y stock crítico ---------- */
+let dashDays = 1;
+function dashSizeState(s, moved){
+  if (s.qty < 0) return 'bad';
+  if (s.min != null && s.qty <= s.min) return s.qty <= 0 ? 'bad' : 'warn';
+  if (s.qty <= 0 && moved && moved.has(s.id)) return 'bad';
+  return '';
+}
+function dashChips(p, moved){
+  return sortedSizes(p).map(s => ({s: s, st: dashSizeState(s, moved)})).filter(x => x.st).map(x => `<span class="cs ${x.st}">${esc(x.s.name)}: ${x.s.qty <= 0 ? (x.s.qty < 0 ? 'en negativo (' + x.s.qty + ')' : 'sin stock') : 'quedan ' + x.s.qty}${x.s.min != null ? ' · mín ' + x.s.min : ''}</span>`).join(' ');
+}
+function dashView(){
+  const since = Date.now() - dashDays * 86400000, byP = {}, moved = new Set(), per = dashDays === 1 ? 'el último día' : 'los últimos ' + dashDays + ' días';
+  let nMov = 0, out = 0, inn = 0;
+  const list = (db.moves || []).filter(m => new Date(m.date).getTime() >= since && findP(m.pid)).sort((a, b) => a.date < b.date ? 1 : -1);
+  list.forEach(m => {
+    const r = byP[m.pid] = byP[m.pid] || {n: 0, out: 0, inn: 0};
+    r.n++; nMov++; if (m.delta < 0){ r.out -= m.delta; out -= m.delta; } else { r.inn += m.delta; inn += m.delta; }
+    moved.add(m.sid);
+  });
+  const top = Object.keys(byP).map(id => ({p: findP(id), r: byP[id]})).sort((a, b) => b.r.n - a.r.n || (b.r.out + b.r.inn) - (a.r.out + a.r.inn)).slice(0, 10);
+  const max = top.length ? top[0].r.n : 1;
+  const crit = db.products.filter(p => (p.name || '').trim()).map(p => ({p: p, c: p.sizes.filter(s => s.qty < 0 || (s.min != null && s.qty <= s.min)).length, z: p.sizes.filter(s => s.qty <= 0 && s.min != null).length})).filter(x => x.c).sort((a, b) => b.z - a.z || b.c - a.c).slice(0, 12);
+  const chip = d => `<button class="chip${dashDays === d ? ' on' : ''}" onclick="dashDays=${d};render()">${d === 1 ? 'Último día' : d + ' días'}</button>`;
+  const fh = iso => new Date(iso).toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit'}), fd = iso => new Date(iso).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
+  return '<div class="row wrap" style="gap:8px;margin-bottom:12px">' + chip(1) + chip(7) + chip(30) + chip(90) + '</div>' +
+    `<div class="dash-grid"><div class="kpi"><b>${nMov}</b><span>movimientos</span></div><div class="kpi"><b>${out}</b><span>unidades salieron</span></div><div class="kpi"><b>${inn}</b><span>unidades entraron</span></div><div class="kpi"><b>${procOpen().length}</b><span>afuera en proceso</span></div></div>` +
+    tareasHTML() +
+    '<div class="card"><div class="title">Movimientos de ' + per + '</div>' +
+    (list.slice(0, 30).map(m => `<div class="mvrow"><span class="t">${dashDays > 1 ? fd(m.date) + '<br>' : ''}${fh(m.date)}</span><div style="flex:1;min-width:0"><b>${esc(m.product)} · ${esc(m.size)}</b><div class="muted" style="font-size:13px">${esc(m.reason || '')} · ${esc(m.user || '')}</div></div><b class="d ${m.delta > 0 ? 'in' : 'out'}">${m.delta > 0 ? '+' : ''}${m.delta}</b></div>`).join('') || '<div class="muted" style="padding:8px 0">No hay movimientos en ' + per + '. Prueba con más días.</div>') +
+    (list.length ? '<button class="btn alt" style="margin-top:10px" onclick="setView(\'hist\')">Ver todos los movimientos' + (list.length > 30 ? ' (' + list.length + ')' : '') + '</button>' : '') + '</div>' +
+    '<div class="card"><div class="title">Productos con más movimientos</div><div class="muted" style="margin-bottom:6px">En ' + per + ', con las tallas que están en stock crítico.</div>' +
+    (top.map((x, i) => `<div class="dash-row"><div><b>${i + 1}. ${esc(x.p.name)}</b> <span class="muted">${esc([x.p.color, x.p.genero].filter(Boolean).join(' · '))}</span></div><div class="bar"><i style="width:${Math.max(4, Math.round(x.r.n / max * 100))}%"></i></div><div class="muted">${x.r.n} movimientos · salieron ${x.r.out} · entraron ${x.r.inn} · stock total ${x.p.sizes.reduce((a, s) => a + s.qty, 0)}</div><div class="chips">${dashChips(x.p, moved) || '<span class="muted">Sin stock crítico</span>'}</div></div>`).join('') || '<div class="muted">No hay movimientos en este período.</div>') + '</div>' +
+    '<div class="card"><div class="title">Stock crítico ahora</div><div class="muted" style="margin-bottom:6px">Tallas en su mínimo o por debajo, de todos los productos.</div>' +
+    (crit.map(x => `<div class="dash-row"><b>${esc(x.p.name)}</b> <span class="muted">${esc([x.p.color, x.p.genero].filter(Boolean).join(' · '))}</span><div class="chips">${dashChips(x.p, null)}</div></div>`).join('') || '<div class="muted">Ninguna talla llegó a su mínimo.</div>') +
+    '<div class="row" style="gap:8px;margin-top:10px"><button class="btn alt" onclick="openAvisos()">Definir stock mínimo</button><button class="btn alt" onclick="openAlerts()">Ver todas las alertas</button></div></div>';
+}
+
+/* ---------- Tareas y avisos para todos ---------- */
+let tDraft = '', tFoc = 0, tShowDone = false, tEdit = null;
+const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+function tFmt(iso){ const d = new Date(iso), h = d.toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit'}); return d.toDateString() === new Date().toDateString() ? 'hoy ' + h : d.toLocaleDateString('es-CL', {day: 'numeric', month: 'short'}) + ' ' + h; }
+function tareaAdd(){
+  const v = $('tNew').value.trim(); if (!v) return alert('Escribe primero la tarea o el aviso.');
+  db.tareas = db.tareas || [];
+  db.tareas.unshift({id: uid(), text: v, by: TXT(user), at: new Date().toISOString(), done: false, imp: false});
+  tDraft = ''; save(); render();
+}
+function tareaToggle(id){ const t = db.tareas.find(x => x.id === id); if (!t) return; t.done = !t.done; t.doneBy = t.done ? TXT(user) : null; t.doneAt = t.done ? new Date().toISOString() : null; save(); render(); }
+function tareaEdit(id){ tEdit = db.tareas.find(x => x.id === id); if (!tEdit) return; $('tdText').value = tEdit.text; $('tdImp').checked = !!tEdit.imp; dlgTarea.showModal(); }
+function tareaSave(){ const v = $('tdText').value.trim(); if (!v) return alert('El texto no puede quedar vacío.'); tEdit.text = v; tEdit.imp = $('tdImp').checked; tEdit.editedBy = TXT(user); tEdit.editedAt = new Date().toISOString(); save(); dlgTarea.close(); render(); }
+async function tareaDel(id){ const t = db.tareas.find(x => x.id === id); if (!t) return; if (!(await askYes('¿Borrar esta tarea para todos? ' + t.text))) return; db.tareas = db.tareas.filter(x => x.id !== id); save(); render(); }
+async function tareaClear(){ const n = db.tareas.filter(x => x.done).length; if (!n) return; if (!(await askYes('¿Borrar las ' + n + ' tareas completadas para todos?'))) return; db.tareas = db.tareas.filter(x => !x.done); save(); render(); }
+function tareasHTML(){
+  const all = db.tareas || [];
+  const pend = all.filter(t => !t.done).sort((a, b) => (b.imp ? 1 : 0) - (a.imp ? 1 : 0) || (a.at < b.at ? 1 : -1));
+  const done = all.filter(t => t.done).sort((a, b) => (a.doneAt < b.doneAt ? 1 : -1));
+  const row = t => `<div class="task${t.imp ? ' imp' : ''}${t.done ? ' done' : ''}"><button class="tick" aria-label="${t.done ? 'Volver a pendiente' : 'Marcar como hecha'}" onclick="tareaToggle('${t.id}')">${t.done ? CHECK : ''}</button><div style="flex:1;min-width:0"><div class="tt">${t.imp ? '<span class="cs bad">Importante</span> ' : ''}${esc(t.text)}</div><div class="muted" style="font-size:13px">${esc(t.by || '')} · ${tFmt(t.at)}${t.editedBy ? ' · editada por ' + esc(t.editedBy) : ''}${t.done ? ' · completó ' + esc(t.doneBy || '') + ' ' + tFmt(t.doneAt) : ''}</div><div class="tact"><button class="lnk" onclick="tareaEdit('${t.id}')">Editar</button><button class="lnk bad" onclick="tareaDel('${t.id}')">Borrar</button></div></div></div>`;
+  return '<div class="card"><div class="title">Tareas y avisos para todos' + (pend.length ? ' (' + pend.length + ')' : '') + '</div><div class="muted" style="margin-bottom:8px">Todos los ven y pueden marcarlas como hechas.</div>' +
+    '<div class="row" style="gap:8px"><input id="tNew" style="flex:1" placeholder="Escribe una tarea o un aviso" value="' + esc(tDraft) + '" oninput="tDraft=this.value" onfocus="tFoc=1" onblur="setTimeout(()=>{if(document.activeElement!==this&&document.body.contains(this))tFoc=0},0)" onkeydown="if(event.key===\'Enter\')tareaAdd()"><button class="btn" onclick="tareaAdd()">Agregar</button></div>' +
+    (pend.map(row).join('') || '<div class="muted" style="padding:12px 0">No hay tareas pendientes. Escribe una arriba para que todos la vean.</div>') +
+    (done.length ? '<button class="lnk" style="margin-top:10px" onclick="tShowDone=!tShowDone;render()">' + (tShowDone ? 'Ocultar' : 'Ver') + ' completadas (' + done.length + ')</button>' + (tShowDone ? done.map(row).join('') + '<button class="lnk bad" onclick="tareaClear()">Borrar todas las completadas</button>' : '') : '') + '</div>';
+}
+
 /* ---------- Usuario ---------- */
 function openUser(){ $('uName').value = user; dlgUser.showModal(); }
 function saveUser(){
@@ -2950,4 +3522,3 @@ function saveUser(){
 </script>
 </body>
 </html>
-
