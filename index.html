@@ -607,6 +607,8 @@ label.muted{display:block;margin:10px 0 4px;font-size:13px}
   <div class="stack">
     <div class="title">Despachar desde proceso</div>
     <div id="despTxt" class="muted"></div>
+    <label class="muted" for="dQty">¿Cuántas unidades salen a despacho?</label><input id="dQty" type="number" min="1" inputmode="numeric" oninput="despRest()">
+    <div id="dRest" style="display:none;background:#F5F5F3;border-radius:10px;padding:10px"><div id="dRestTxt" style="font-weight:500;margin-bottom:8px"></div><div class="row" style="gap:8px"><button id="dvB" class="btn alt dchip" style="flex:1" onclick="despChoose('vuelve')">Vuelven a bodega</button><button id="dvS" class="btn alt dchip" style="flex:1" onclick="despChoose('sigue')">Siguen en proceso</button></div></div>
     <label class="muted" for="dFact">Número de factura</label><input id="dFact" placeholder="Ej: 1234">
     <label class="muted" for="dCli">Cliente</label><input id="dCli" list="cliList" placeholder="Nombre del cliente">
     <label class="muted" for="dUser">Quién lo despacha</label><input id="dUser">
@@ -3344,7 +3346,7 @@ function regType(k){
   const free = k === 'in' || k === 'out';
   $('regReason').style.display = free ? '' : 'none'; $('regReasonL').style.display = free ? '' : 'none';
   let ex = '';
-  if (k === 'proc') ex = '<div class="muted">¿A dónde va?</div><div class="row wrap" style="gap:8px;margin:6px 0">' + ['Bordado', 'Estampado', 'Taller', 'Otro'].map(d => `<button class="btn alt dchip" data-d="${d}" onclick="regSetDest('${d}')">${d}</button>`).join('') + '</div>';
+  if (k === 'proc') ex = '<div class="muted">¿A dónde va?</div><div class="row wrap" style="gap:8px;margin:6px 0">' + ['Bordado', 'Estampado', 'Taller', 'Otro'].map(d => `<button class="btn alt dchip" data-d="${d}" onclick="regSetDest('${d}')">${d}</button>`).join('') + '</div><input id="regDestOtro" placeholder="Escribe a dónde va" style="display:none">';
   if (k === 'desp') ex = '<label class="muted" for="regFact">Número de factura</label><input id="regFact" placeholder="Ej: 1234"><label class="muted" for="regCli">Cliente</label><input id="regCli" list="cliList" placeholder="Nombre del cliente">';
   $('regExtra').innerHTML = ex; $('cliList').innerHTML = cliNames().map(n => `<option value="${esc(n)}">`).join('');
   const m = window.lastMotive, box = $('regMotivoAsk');
@@ -3358,7 +3360,7 @@ function regType(k){
   }
   regColor();
 }
-function regSetDest(d){ regDest = d; document.querySelectorAll('.dchip').forEach(b => b.classList.toggle('on', b.dataset.d === d)); }
+function regSetDest(d){ regDest = d; document.querySelectorAll('.dchip').forEach(b => b.classList.toggle('on', b.dataset.d === d)); const o = $('regDestOtro'); if (o){ o.style.display = d === 'Otro' ? '' : 'none'; if (d === 'Otro') o.focus(); } }
 function regAdd(sid, n){ const i = document.querySelector('#regSizes input[data-sid="' + sid + '"]'); i.value = (parseInt(i.value) || 0) + n; regTot(); }
 function regAll(tid){ const i = document.querySelector('#regSizes input[data-tid="' + tid + '"]'); i.value = db.transito.find(x => x.id === tid).qty; regTot(); }
 function regLines(){
@@ -3371,7 +3373,7 @@ async function regConfirm(){
   const k = regK, T = REG_TYPES.find(t => t[0] === k), L = regLines();
   if (!L.length) return alert(k === 'count' ? 'Escribe lo que contaste en al menos una talla.' : 'Escribe cuántas unidades.');
   let reason = '', dest = regDest, fact = '', cli = '';
-  if (k === 'proc'){ if (!dest) return alert('Elige a dónde va: Bordado, Estampado, Taller u Otro.'); reason = 'SALE A ' + TXT(dest); }
+  if (k === 'proc'){ if (!dest) return alert('Elige a dónde va: Bordado, Estampado, Taller u Otro.'); if (dest === 'Otro'){ dest = TXT($('regDestOtro').value); if (!dest) return alert('Escribe a dónde va.'); } reason = 'SALE A ' + TXT(dest); }
   if (k === 'desp'){ fact = TXT($('regFact').value); cli = TXT($('regCli').value); if (!fact) return alert('Falta el número de factura.'); if (!cli) return alert('Falta el cliente.'); reason = 'DESPACHO FACTURA N° ' + fact + ' · CLIENTE ' + cli; }
   if (k === 'count') reason = 'CORRECCIÓN DE CONTEO';
   if (k === 'in' || k === 'out'){ reason = TXT($('regReason').value); if (!reason) return alert('Falta el motivo. Escribe por qué cambia el stock, por ejemplo: factura 1234.'); }
@@ -3390,7 +3392,7 @@ async function regConfirm(){
       x.t.qty -= x.n; if (x.t.qty <= 0){ x.t.qty = 0; x.t.status = 'cerrado'; x.t.cierre = 'volvio'; x.t.closedAt = new Date().toISOString(); x.t.closedBy = who; }
     } else {
       addMove(regP, x.s, k === 'count' ? x.n : T[3] * x.n, reason, ph, who);
-      if (k === 'proc') db.transito.push({id: uid(), pid: regP.id, sid: x.s.id, product: regP.name, color: regP.color || '', size: x.s.name, qty: x.n, dest: dest, date: new Date().toISOString(), rev: new Date().toISOString(), user: who, status: 'open'});
+      if (k === 'proc') db.transito.push({id: uid(), pid: regP.id, sid: x.s.id, product: regP.name, color: regP.color || '', size: x.s.name, qty: x.n, dest: dest, date: new Date().toISOString(), rev: new Date().toISOString(), user: who, status: 'open', mid: db.moves[0].id});
     }
   });
   if (k === 'in' || k === 'out') window.lastMotive = {reason: reason, user: who, at: Date.now()};
@@ -3403,18 +3405,75 @@ const procDays = x => Math.floor((Date.now() - new Date(x.rev || x.date)) / 8640
 function procOpen(){ db.transito = db.transito || []; return db.transito.filter(x => x.status === 'open').sort((a, b) => a.date < b.date ? -1 : 1); }
 function updProcTab(){ const b = $('tabProc'); if (!b) return; const late = procOpen().filter(x => procDays(x) >= 7).length, n = procOpen().length; b.textContent = 'En proceso' + (n ? ' (' + n + ')' : '') + (late ? ' !' : ''); const bp = $('bnProc'); if (bp){ bp.textContent = 'En proceso'; bp.parentNode.classList.toggle('late', !!late); } }
 function procView(){
-  const open = procOpen(), closed = db.transito.filter(x => x.status !== 'open').sort((a, b) => (b.closedAt || '') < (a.closedAt || '') ? -1 : 1).slice(0, 10);
+  const open = procOpen(), closed = db.transito.filter(x => x.status !== 'open').sort((a, b) => (b.closedAt || '') < (a.closedAt || '') ? -1 : 1);
   const fd = iso => new Date(iso).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
-  return '<div class="card"><div class="title">Afuera ahora (' + open.length + ')</div>' + (open.map(x => { const d = procDays(x), late = d >= 7; return `<div class="reg-size" style="align-items:flex-start"><div style="flex:1;min-width:200px"><b>${esc(x.product)}</b> · ${esc(x.color)} · talla ${esc(x.size)}<div class="muted">${x.qty} unidades · ${esc(x.dest)} · salió ${fd(x.date)} · ${esc(x.user)}</div><div class="${late ? 'late' : 'muted'}">Lleva ${d} ${d === 1 ? 'día' : 'días'} afuera${late ? ': revísalo' : ''}</div></div><div class="row wrap" style="gap:6px"><button class="btn alt q" onclick="procVolvio('${x.pid}')">Volvió</button><button class="btn alt q" onclick="procDesp('${x.id}')">Despachar</button>${late ? `<button class="btn q" onclick="procRev('${x.id}')">Revisar</button>` : ''}</div></div>`; }).join('') || '<div class="muted" style="margin-top:8px">No hay nada afuera. Cuando algo salga a bordado, estampado o taller, aparece aquí.</div>') + '</div>' +
-    (closed.length ? '<div class="card"><div class="title">Cerrados recientes</div>' + closed.map(x => `<div class="reg-size"><div style="flex:1"><b>${esc(x.product)}</b> · ${esc(x.color)} · ${esc(x.size)}<div class="muted">${x.cierre === 'despacho' ? 'Despachado · factura ' + esc(x.factura) + ' · ' + esc(x.cliente) : 'Volvió a bodega'} · ${x.closedAt ? fd(x.closedAt) : ''}</div></div></div>`).join('') + '</div>' : '');
+  return '<div class="card"><div class="title">Afuera ahora (' + open.length + ')</div>' + (open.map(procRowHTML).join('') || '<div class="muted" style="margin-top:8px">No hay nada afuera. Cuando algo salga a bordado, estampado o taller, aparece aquí.</div>') + '</div>' +
+    (closed.length ? '<div class="card"><div class="title">Cerrados recientes (' + closed.length + ')</div>' + closed.slice(0, 10).map(x => `<div class="reg-size"><div style="flex:1;min-width:0"><b>${esc(x.product)}</b> · ${esc(x.color)} · ${esc(x.size)}<div class="muted">${x.cierre === 'despacho' ? x.qty + ' unidades despachadas · factura ' + esc(x.factura) + ' · ' + esc(x.cliente) : 'Volvió a bodega'} · ${x.closedAt ? fd(x.closedAt) : ''}</div></div><button class="lnk bad" onclick="procBorrar('${x.id}')">Borrar</button></div>`).join('') + (closed.length > 10 ? '<div class="muted" style="padding-top:8px">Se muestran los 10 más recientes.</div>' : '') + '<button class="btn alt" style="margin-top:10px;color:#C62828" onclick="procBorrarTodos()">Borrar todos los cerrados</button></div>' : '');
 }
+function procLinkMove(t){
+  if (!t || !t.factura) return;
+  let m = t.mid ? db.moves.find(x => x.id === t.mid) : null;
+  if (!m) m = db.moves.filter(x => x.pid === t.pid && x.sid === t.sid && x.delta < 0 && /^SALE A /.test(x.reason || '') && Math.abs(new Date(x.date) - new Date(t.date)) < 120000)[0];
+  if (!m) return;
+  const tag = 'DESPACHO FACTURA N° ' + t.factura + ' · CLIENTE ' + t.cliente;
+  if ((m.reason || '').indexOf(tag) >= 0) return;
+  m.reason = (m.reason || '') + ' → ' + tag + (t.qty && t.qty !== -m.delta ? ' (' + t.qty + ' u.)' : '');
+}
+function procRowHTML(x){
+  const d = procDays(x), late = d >= 7, fd = iso => new Date(iso).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
+  return `<div class="reg-size" style="align-items:flex-start"><div style="flex:1;min-width:200px"><b>${esc(x.product)}</b> · ${esc(x.color)} · talla ${esc(x.size)}<div class="muted">${x.qty} unidades · ${esc(x.dest)} · salió ${fd(x.date)} · ${esc(x.user)}</div><div class="${late ? 'late' : 'muted'}">Lleva ${d} ${d === 1 ? 'día' : 'días'} afuera${late ? ': revísalo' : ''}</div></div><div class="row wrap" style="gap:6px"><button class="btn alt q" onclick="procVolvio('${x.pid}')">Volvió</button><button class="btn alt q" onclick="procDesp('${x.id}')">Despachar</button>${late ? `<button class="btn q" onclick="procRev('${x.id}')">Revisar</button>` : ''}</div></div>`;
+}
+function procCardHTML(){
+  const open = procOpen(), late = open.filter(x => procDays(x) >= 7).length;
+  return '<div class="card"><div class="title">Afuera ahora (' + open.length + ')' + (late ? ' <span class="cs bad">' + late + ' por revisar</span>' : '') + '</div>' +
+    (open.slice(0, 5).map(procRowHTML).join('') || '<div class="muted" style="padding:8px 0">No hay nada afuera. Lo que salga a bordado, estampado o taller aparece aquí.</div>') +
+    (open.length > 5 ? '<div class="muted" style="padding-top:8px">y ' + (open.length - 5) + ' más</div>' : '') +
+    (open.length ? '<button class="btn alt" style="margin-top:10px" onclick="setView(\'proc\')">Ver todo lo que está en proceso</button>' : '') + '</div>';
+}
+async function procBorrar(id){
+  const t = db.transito.find(x => x.id === id); if (!t) return;
+  if (!(await askYes('¿Quitar este registro de la lista de cerrados? El historial de movimientos no se modifica.'))) return;
+  procLinkMove(t); db.transito = db.transito.filter(x => x.id !== id); save(); render();
+}
+async function procBorrarTodos(){
+  const c = db.transito.filter(x => x.status !== 'open'); if (!c.length) return;
+  if (!(await askYes('¿Quitar los ' + c.length + ' registros cerrados de la lista? El historial de movimientos no se modifica.'))) return;
+  c.forEach(procLinkMove); db.transito = db.transito.filter(x => x.status === 'open'); save(); render();
+}
+
 function procVolvio(pid){ if (dlgRev.open) dlgRev.close(); openReg(); regPick(pid); regType('back'); }
 let procCtx = null;
-function procDesp(id){ procCtx = db.transito.find(x => x.id === id); if (dlgRev.open) dlgRev.close(); $('despTxt').textContent = procCtx.qty + ' unidades de ' + procCtx.product + ', talla ' + procCtx.size + '. Ya están descontadas de la bodega.'; $('dFact').value = ''; $('dCli').value = ''; $('dUser').value = user || ''; $('cliList').innerHTML = cliNames().map(n => `<option value="${esc(n)}">`).join(''); dlgDesp.showModal(); }
+function procDesp(id){
+  procCtx = db.transito.find(x => x.id === id); if (dlgRev.open) dlgRev.close(); despChoice = '';
+  $('despTxt').textContent = 'Hay ' + procCtx.qty + ' unidades de ' + procCtx.product + ', talla ' + procCtx.size + ' en proceso. Ya están descontadas de la bodega.';
+  $('dQty').value = procCtx.qty; $('dQty').max = procCtx.qty; $('dFact').value = ''; $('dCli').value = ''; $('dUser').value = user || '';
+  $('cliList').innerHTML = cliNames().map(n => `<option value="${esc(n)}">`).join(''); despRest(); dlgDesp.showModal();
+}
+let despChoice = '';
+function despRest(){
+  const n = parseInt($('dQty').value) || 0, rest = procCtx.qty - n, box = $('dRest');
+  box.style.display = n >= 1 && rest > 0 ? '' : 'none';
+  if (rest > 0) $('dRestTxt').textContent = 'Quedan ' + rest + ' sin despachar. ¿Qué pasa con ' + (rest === 1 ? 'esa unidad' : 'esas unidades') + '?';
+  despChoose(despChoice);
+}
+function despChoose(c){ despChoice = c; $('dvB').classList.toggle('on', c === 'vuelve'); $('dvS').classList.toggle('on', c === 'sigue'); }
 function procDespOk(){
-  const f = TXT($('dFact').value), c = TXT($('dCli').value), w = TXT($('dUser').value);
+  const f = TXT($('dFact').value), c = TXT($('dCli').value), w = TXT($('dUser').value), t = procCtx, n = parseInt($('dQty').value) || 0, rest = t.qty - n;
+  if (n < 1 || n > t.qty) return alert('Escribe cuántas unidades salen a despacho, entre 1 y ' + t.qty + '.');
   if (!f) return alert('Falta el número de factura.'); if (!c) return alert('Falta el cliente.'); if (!w) return alert('Falta tu nombre.');
-  Object.assign(procCtx, {status: 'cerrado', cierre: 'despacho', factura: f, cliente: c, closedAt: new Date().toISOString(), closedBy: w});
+  if (rest > 0 && !despChoice) return alert('Elige qué pasa con las ' + rest + ' unidades que no se despachan: vuelven a bodega o siguen en proceso.');
+  const now = new Date().toISOString(), closed = {status: 'cerrado', cierre: 'despacho', factura: f, cliente: c, closedAt: now, closedBy: w};
+  let rec = t;
+  if (rest > 0 && despChoice === 'sigue'){ rec = Object.assign({}, t, {id: uid(), qty: n}, closed); db.transito.push(rec); t.qty = rest; }
+  else {
+    if (rest > 0){
+      const p = findP(t.pid), s = p && (p.sizes.find(z => z.id === t.sid) || p.sizes.find(z => z.name === t.size));
+      if (p && s) addMove(p, s, rest, 'VUELVE DE ' + TXT(t.dest), null, w);
+      db.transito.push(Object.assign({}, t, {id: uid(), qty: rest, status: 'cerrado', cierre: 'volvio', closedAt: now, closedBy: w}));
+    }
+    t.qty = n; Object.assign(t, closed);
+  }
+  procLinkMove(rec);
   save(); dlgDesp.close(); render();
 }
 function procRev(id){ procCtx = db.transito.find(x => x.id === id); $('revTxt').textContent = procCtx.qty + ' unidades de ' + procCtx.product + ', talla ' + procCtx.size + ' · ' + procCtx.dest + ' · lleva ' + procDays(procCtx) + ' días.'; dlgRev.showModal(); }
@@ -3451,6 +3510,7 @@ function dashView(){
   const fh = iso => new Date(iso).toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit'}), fd = iso => new Date(iso).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
   return '<div class="row wrap" style="gap:8px;margin-bottom:12px">' + chip(1) + chip(7) + chip(30) + chip(90) + '</div>' +
     `<div class="dash-grid"><div class="kpi"><b>${nMov}</b><span>movimientos</span></div><div class="kpi"><b>${out}</b><span>unidades salieron</span></div><div class="kpi"><b>${inn}</b><span>unidades entraron</span></div><div class="kpi"><b>${procOpen().length}</b><span>afuera en proceso</span></div></div>` +
+    procCardHTML() +
     tareasHTML() +
     '<div class="card"><div class="title">Movimientos de ' + per + '</div>' +
     (list.slice(0, 30).map(m => `<div class="mvrow"><span class="t">${dashDays > 1 ? fd(m.date) + '<br>' : ''}${fh(m.date)}</span><div style="flex:1;min-width:0"><b>${esc(m.product)} · ${esc(m.size)}</b><div class="muted" style="font-size:13px">${esc(m.reason || '')} · ${esc(m.user || '')}</div></div><b class="d ${m.delta > 0 ? 'in' : 'out'}">${m.delta > 0 ? '+' : ''}${m.delta}</b></div>`).join('') || '<div class="muted" style="padding:8px 0">No hay movimientos en ' + per + '. Prueba con más días.</div>') +
