@@ -603,6 +603,16 @@ label.muted{display:block;margin:10px 0 4px;font-size:13px}
   </div>
 </dialog>
 
+<dialog id="dlgPer">
+  <div class="stack">
+    <div class="title">Taller o persona</div>
+    <div id="perTxt" class="muted"></div>
+    <label class="muted" for="perIn">¿Quién lo tiene?</label>
+    <input id="perIn" list="perList2" placeholder="Ej: José Luis, el bordador"><datalist id="perList2"></datalist>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn alt" onclick="dlgPer.close()">Cancelar</button><button class="btn" onclick="procPerOk()">Guardar</button></div>
+  </div>
+</dialog>
+
 <dialog id="dlgDesp">
   <div class="stack">
     <div class="title">Despachar desde proceso</div>
@@ -3346,7 +3356,7 @@ function regType(k){
   const free = k === 'in' || k === 'out';
   $('regReason').style.display = free ? '' : 'none'; $('regReasonL').style.display = free ? '' : 'none';
   let ex = '';
-  if (k === 'proc') ex = '<div class="muted">¿A dónde va?</div><div class="row wrap" style="gap:8px;margin:6px 0">' + ['Bordado', 'Estampado', 'Taller', 'Otro'].map(d => `<button class="btn alt dchip" data-d="${d}" onclick="regSetDest('${d}')">${d}</button>`).join('') + '</div><input id="regDestOtro" placeholder="Escribe a dónde va" style="display:none">';
+  if (k === 'proc') ex = '<div class="muted">¿A dónde va?</div><div class="row wrap" style="gap:8px;margin:6px 0">' + ['Bordado', 'Estampado', 'Taller', 'Otro'].map(d => `<button class="btn alt dchip" data-d="${d}" onclick="regSetDest('${d}')">${d}</button>`).join('') + '</div><input id="regDestOtro" placeholder="Escribe a dónde va" style="display:none"><input id="regPersona" list="perList" placeholder="¿A qué taller o persona? Ej: José Luis (opcional)" style="display:none"><datalist id="perList">' + personas().map(n => `<option value="${esc(n)}">`).join('') + '</datalist>';
   if (k === 'desp') ex = '<label class="muted" for="regFact">Número de factura</label><input id="regFact" placeholder="Ej: 1234"><label class="muted" for="regCli">Cliente</label><input id="regCli" list="cliList" placeholder="Nombre del cliente">';
   $('regExtra').innerHTML = ex; $('cliList').innerHTML = cliNames().map(n => `<option value="${esc(n)}">`).join('');
   const m = window.lastMotive, box = $('regMotivoAsk');
@@ -3360,7 +3370,7 @@ function regType(k){
   }
   regColor();
 }
-function regSetDest(d){ regDest = d; document.querySelectorAll('.dchip').forEach(b => b.classList.toggle('on', b.dataset.d === d)); const o = $('regDestOtro'); if (o){ o.style.display = d === 'Otro' ? '' : 'none'; if (d === 'Otro') o.focus(); } }
+function regSetDest(d){ regDest = d; document.querySelectorAll('.dchip').forEach(b => b.classList.toggle('on', b.dataset.d === d)); const o = $('regDestOtro'), pe = $('regPersona'); if (o){ o.style.display = d === 'Otro' ? '' : 'none'; if (d === 'Otro') o.focus(); } if (pe) pe.style.display = d === 'Otro' ? 'none' : ''; }
 function regAdd(sid, n){ const i = document.querySelector('#regSizes input[data-sid="' + sid + '"]'); i.value = (parseInt(i.value) || 0) + n; regTot(); }
 function regAll(tid){ const i = document.querySelector('#regSizes input[data-tid="' + tid + '"]'); i.value = db.transito.find(x => x.id === tid).qty; regTot(); }
 function regLines(){
@@ -3372,8 +3382,8 @@ function addMove(p, s, delta, reason, photo, who){ s.qty += delta; db.moves.unsh
 async function regConfirm(){
   const k = regK, T = REG_TYPES.find(t => t[0] === k), L = regLines();
   if (!L.length) return alert(k === 'count' ? 'Escribe lo que contaste en al menos una talla.' : 'Escribe cuántas unidades.');
-  let reason = '', dest = regDest, fact = '', cli = '';
-  if (k === 'proc'){ if (!dest) return alert('Elige a dónde va: Bordado, Estampado, Taller u Otro.'); if (dest === 'Otro'){ dest = TXT($('regDestOtro').value); if (!dest) return alert('Escribe a dónde va.'); } reason = 'SALE A ' + TXT(dest); }
+  let reason = '', dest = regDest, fact = '', cli = '', per = '';
+  if (k === 'proc'){ if (!dest) return alert('Elige a dónde va: Bordado, Estampado, Taller u Otro.'); if (dest === 'Otro'){ dest = TXT($('regDestOtro').value); if (!dest) return alert('Escribe a dónde va.'); } if (regDest !== 'Otro') per = TXT($('regPersona').value); reason = 'SALE A ' + TXT(dest) + (per ? ' · ' + per : ''); }
   if (k === 'desp'){ fact = TXT($('regFact').value); cli = TXT($('regCli').value); if (!fact) return alert('Falta el número de factura.'); if (!cli) return alert('Falta el cliente.'); reason = 'DESPACHO FACTURA N° ' + fact + ' · CLIENTE ' + cli; }
   if (k === 'count') reason = 'CORRECCIÓN DE CONTEO';
   if (k === 'in' || k === 'out'){ reason = TXT($('regReason').value); if (!reason) return alert('Falta el motivo. Escribe por qué cambia el stock, por ejemplo: factura 1234.'); }
@@ -3388,11 +3398,11 @@ async function regConfirm(){
     const ph = i === 0 ? photo : null;
     if (k === 'back'){
       const s = regP.sizes.find(z => z.id === x.t.sid) || regP.sizes.find(z => z.name === x.t.size); if (!s) return;
-      addMove(regP, s, x.n, 'VUELVE DE ' + TXT(x.t.dest), ph, who);
+      addMove(regP, s, x.n, 'VUELVE DE ' + TXT(x.t.dest) + (x.t.persona ? ' · ' + TXT(x.t.persona) : ''), ph, who);
       x.t.qty -= x.n; if (x.t.qty <= 0){ x.t.qty = 0; x.t.status = 'cerrado'; x.t.cierre = 'volvio'; x.t.closedAt = new Date().toISOString(); x.t.closedBy = who; }
     } else {
       addMove(regP, x.s, k === 'count' ? x.n : T[3] * x.n, reason, ph, who);
-      if (k === 'proc') db.transito.push({id: uid(), pid: regP.id, sid: x.s.id, product: regP.name, color: regP.color || '', size: x.s.name, qty: x.n, dest: dest, date: new Date().toISOString(), rev: new Date().toISOString(), user: who, status: 'open', mid: db.moves[0].id});
+      if (k === 'proc') db.transito.push({id: uid(), pid: regP.id, sid: x.s.id, product: regP.name, color: regP.color || '', size: x.s.name, qty: x.n, dest: dest, date: new Date().toISOString(), rev: new Date().toISOString(), user: who, status: 'open', mid: db.moves[0].id, persona: per});
     }
   });
   if (k === 'in' || k === 'out') window.lastMotive = {reason: reason, user: who, at: Date.now()};
@@ -3410,6 +3420,15 @@ function procView(){
   return '<div class="card"><div class="title">Afuera ahora (' + open.length + ')</div>' + (open.map(procRowHTML).join('') || '<div class="muted" style="margin-top:8px">No hay nada afuera. Cuando algo salga a bordado, estampado o taller, aparece aquí.</div>') + '</div>' +
     (closed.length ? '<div class="card"><div class="title">Cerrados recientes (' + closed.length + ')</div>' + closed.slice(0, 10).map(x => `<div class="reg-size"><div style="flex:1;min-width:0"><b>${esc(x.product)}</b> · ${esc(x.color)} · ${esc(x.size)}<div class="muted">${x.cierre === 'despacho' ? x.qty + ' unidades despachadas · factura ' + esc(x.factura) + ' · ' + esc(x.cliente) : 'Volvió a bodega'} · ${x.closedAt ? fd(x.closedAt) : ''}</div></div><button class="lnk bad" onclick="procBorrar('${x.id}')">Borrar</button></div>`).join('') + (closed.length > 10 ? '<div class="muted" style="padding-top:8px">Se muestran los 10 más recientes.</div>' : '') + '<button class="btn alt" style="margin-top:10px;color:#C62828" onclick="procBorrarTodos()">Borrar todos los cerrados</button></div>' : '');
 }
+function personas(){ return [...new Set((db.transito || []).map(t => t.persona).filter(Boolean))]; }
+let perCtx = null;
+function procPer(id){ perCtx = db.transito.find(x => x.id === id); if (!perCtx) return; $('perTxt').textContent = perCtx.product + ' · talla ' + perCtx.size + ' · ' + perCtx.dest; $('perIn').value = perCtx.persona || ''; $('perList2').innerHTML = personas().map(n => `<option value="${esc(n)}">`).join(''); dlgPer.showModal(); }
+function procPerOk(){
+  const t = perCtx; t.persona = TXT($('perIn').value);
+  const m = t.mid ? db.moves.find(x => x.id === t.mid) : db.moves.filter(x => x.pid === t.pid && x.sid === t.sid && x.delta < 0 && /^SALE A /.test(x.reason || '') && Math.abs(new Date(x.date) - new Date(t.date)) < 120000)[0];
+  if (m){ const i = (m.reason || '').indexOf(' → '); m.reason = 'SALE A ' + TXT(t.dest) + (t.persona ? ' · ' + t.persona : '') + (i >= 0 ? m.reason.slice(i) : ''); }
+  save(); dlgPer.close(); render();
+}
 function procLinkMove(t){
   if (!t || !t.factura) return;
   let m = t.mid ? db.moves.find(x => x.id === t.mid) : null;
@@ -3421,7 +3440,7 @@ function procLinkMove(t){
 }
 function procRowHTML(x){
   const d = procDays(x), late = d >= 7, fd = iso => new Date(iso).toLocaleDateString('es-CL', {day: 'numeric', month: 'short'});
-  return `<div class="reg-size" style="align-items:flex-start"><div style="flex:1;min-width:200px"><b>${esc(x.product)}</b> · ${esc(x.color)} · talla ${esc(x.size)}<div class="muted">${x.qty} unidades · ${esc(x.dest)} · salió ${fd(x.date)} · ${esc(x.user)}</div><div class="${late ? 'late' : 'muted'}">Lleva ${d} ${d === 1 ? 'día' : 'días'} afuera${late ? ': revísalo' : ''}</div></div><div class="row wrap" style="gap:6px"><button class="btn alt q" onclick="procVolvio('${x.pid}')">Volvió</button><button class="btn alt q" onclick="procDesp('${x.id}')">Despachar</button>${late ? `<button class="btn q" onclick="procRev('${x.id}')">Revisar</button>` : ''}</div></div>`;
+  return `<div class="reg-size" style="align-items:flex-start"><div style="flex:1;min-width:200px"><b>${esc(x.product)}</b> · ${esc(x.color)} · talla ${esc(x.size)}<div class="muted">${x.qty} unidades · ${esc(x.dest)}${x.persona ? ' · ' + esc(x.persona) : ''} · salió ${fd(x.date)} · ${esc(x.user)}</div><div class="${late ? 'late' : 'muted'}">Lleva ${d} ${d === 1 ? 'día' : 'días'} afuera${late ? ': revísalo' : ''}</div></div><div class="row wrap" style="gap:6px"><button class="btn alt q" onclick="procVolvio('${x.pid}')">Volvió</button><button class="btn alt q" onclick="procDesp('${x.id}')">Despachar</button><button class="btn alt q" onclick="procPer('${x.id}')">Editar</button>${late ? `<button class="btn q" onclick="procRev('${x.id}')">Revisar</button>` : ''}</div></div>`;
 }
 function procCardHTML(){
   const open = procOpen(), late = open.filter(x => procDays(x) >= 7).length;
@@ -3468,7 +3487,7 @@ function procDespOk(){
   else {
     if (rest > 0){
       const p = findP(t.pid), s = p && (p.sizes.find(z => z.id === t.sid) || p.sizes.find(z => z.name === t.size));
-      if (p && s) addMove(p, s, rest, 'VUELVE DE ' + TXT(t.dest), null, w);
+      if (p && s) addMove(p, s, rest, 'VUELVE DE ' + TXT(t.dest) + (t.persona ? ' · ' + TXT(t.persona) : ''), null, w);
       db.transito.push(Object.assign({}, t, {id: uid(), qty: rest, status: 'cerrado', cierre: 'volvio', closedAt: now, closedBy: w}));
     }
     t.qty = n; Object.assign(t, closed);
